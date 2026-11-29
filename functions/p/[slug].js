@@ -7,6 +7,7 @@
 // el precio en los resultados. El botón lleva a la tienda con la ficha
 // del producto ya abierta (/?p=<id>), donde se pide como siempre.
 import { leerCatalogo, agrupar, precioFinal, hayStock, esc, colones } from '../_lib/catalogo.js';
+import { TIENDA, linkWhats, slugTexto, datosTienda } from '../_lib/paginas.js';
 
 export async function onRequest({ request, params }) {
   const url = new URL(request.url);
@@ -26,7 +27,7 @@ export async function onRequest({ request, params }) {
   const foto = (v.find(x => x.foto) || {}).foto || origin + '/icon-512.png';
   const desc = (v.find(x => x.descripcion) || {}).descripcion || '';
   const titulo = `${g.nombre}${g.marca ? ' de ' + g.marca : ''}`;
-  const metaDesc = (desc ? desc + ' ' : '') + `Precio en Costa Rica: ${colones(min)}. Envíos a todo el país, pago por SINPE Móvil.`;
+  const metaDesc = (desc ? desc + ' ' : '') + `Precio en Costa Rica: ${colones(min)}. ${conStock.length ? 'Entrega inmediata' : 'Por encargo'}. Pedidos por WhatsApp ${TIENDA.whatsappVisible}, pago por SINPE Móvil, envíos a todo el país.`;
   const canonical = origin + '/p/' + g.slug;
   const tonos = v.filter(x => x.tono).map(x => x.tono);
 
@@ -46,7 +47,7 @@ export async function onRequest({ request, params }) {
       offerCount: v.length,
       availability: conStock.length ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
       url: canonical,
-      seller: { '@type': 'Organization', name: 'Avellana Studio' }
+      seller: { '@type': 'OnlineStore', '@id': origin + '/#tienda', name: 'Avellana Studio', telephone: TIENDA.telefono }
     }
   };
 
@@ -74,6 +75,7 @@ export async function onRequest({ request, params }) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&display=swap">
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify(datosTienda(origin))}</script>
 <style>
 :root{--vino:#3B0F1F;--baya:#6E1D3B;--tinta:#0F0F0F;--tinta-2:#5B5852;--linea:#E2E0DC;--hueso:#F7F6F4}
 *{box-sizing:border-box}
@@ -90,6 +92,8 @@ h1{font:400 32px/1.15 'DM Serif Display',serif;color:var(--vino);margin:6px 0 12
 .tonos{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 18px;list-style:none}
 .tonos li{border:1px solid var(--linea);border-radius:999px;padding:3px 10px;font-size:14px}
 .btn{display:inline-block;background:var(--baya);color:#fff;text-decoration:none;font-weight:500;padding:13px 22px;border-radius:999px}
+.btn.sec{background:#fff;color:var(--baya);border:1px solid var(--baya);margin:10px 0 0}
+.nota{color:var(--tinta-2);font-size:14px;margin:14px 0 0}
 .rel{grid-column:1/-1;border-top:1px solid var(--linea);padding-top:20px}
 .rel h2{font:400 22px 'DM Serif Display',serif;color:var(--vino);margin:0 0 10px}
 .rel ul{padding:0;margin:0;list-style:none;display:grid;gap:6px}
@@ -109,10 +113,12 @@ footer{text-align:center;color:var(--tinta-2);font-size:14px;padding:24px 16px;b
     ${desc ? `<p>${esc(desc)}</p>` : ''}
     ${tonos.length > 1 ? `<p class="marca">${tonos.length} tonos</p><ul class="tonos">${tonos.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     <a class="btn" href="/?p=${encodeURIComponent(principal.id)}">Ver en la tienda y pedir</a>
+    <a class="btn sec" href="${esc(linkWhats('Hola, me interesa ' + titulo + ' que vi en su tienda. ¿Me pueden dar información?'))}" rel="noopener">Preguntar por WhatsApp</a>
+    <p class="nota">Original y sellado · WhatsApp ${esc(TIENDA.whatsappVisible)} · SINPE Móvil · Envíos a todo Costa Rica${g.marca ? ` · <a href="/marcas/${slugTexto(g.marca)}">Todo ${esc(g.marca)}</a>` : ''}</p>
   </div>
   ${relacionados.length ? `<section class="rel"><h2>Más de ${esc(g.marca)}</h2><ul>${relacionados.map(r => `<li><a href="/p/${r.slug}">${esc(r.nombre)}</a></li>`).join('')}</ul></section>` : ''}
 </main>
-<footer>Avellana Studio · Maquillaje y skincare en Costa Rica · Envíos a todo el país · <a href="/">Ir a la tienda</a></footer>
+<footer>Avellana Studio · Maquillaje y skincare en Costa Rica · WhatsApp ${esc(TIENDA.whatsappVisible)} · Envíos a todo el país · <a href="/">Ir a la tienda</a> · <a href="/marcas">Marcas</a> · <a href="/preguntas">Preguntas frecuentes</a></footer>
 </body>
 </html>`;
 
