@@ -26,7 +26,7 @@ export async function onRequest({ request, params }) {
     [`¿Cuánto cuesta ${m.nombre} en Costa Rica?`,
       m.desde ? `En Avellana Studio los productos de ${m.nombre} van desde ${colones(m.desde)}. El precio de cada producto está en su ficha, en colones.` : `Escríbenos al WhatsApp ${TIENDA.whatsappVisible} y te confirmamos el precio.`],
     [`¿Hay ${m.nombre} con entrega inmediata?`,
-      m.conStock ? `Sí: ${m.conStock} producto${m.conStock === 1 ? '' : 's'} de ${m.nombre} están en stock para entrega inmediata (retiro en ${TIENDA.zona} o envío por Correos, ${TIENDA.diasCorreos}). Los demás se traen por encargo en ${TIENDA.diasEncargo}.`
+      m.conStock ? `Sí: ${m.conStock} producto${m.conStock === 1 ? '' : 's'} de ${m.nombre} están en stock para entrega inmediata (retiro gratis en ${TIENDA.zona}, envío por Uber Flash o por Correos, ${TIENDA.diasCorreos}). Los demás se traen por encargo en ${TIENDA.diasEncargo}.`
         : `En este momento ${m.nombre} va por encargo: llega en ${TIENDA.diasEncargo}. Se paga el 70 % al confirmar y el 30 % cuando ya está en Costa Rica.`],
     [`¿El ${m.nombre} de Avellana Studio es original?`,
       'Sí. Todo es original, importado de Estados Unidos, nuevo y sellado.'],
