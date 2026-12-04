@@ -3732,6 +3732,8 @@ function verConfirmacion(numero, pedido){
 
       ${pedido.repetido ? `<div class="aviso ok" style="margin:0 0 14px"><b>${esCaja ? 'Tu caja ya había entrado' : 'Tu pedido ya había entrado'}</b> — no se duplicó. Es el mismo ${esc(numero)}.</div>` : ''}
 
+      <div class="aviso ok oculto" id="pagoVisto" role="status" style="margin:0 0 14px"></div>
+
       <div class="pasos">
         <div class="paso"><i>1</i><p>${esMist ? '<b>Ya quedó guardada.</b> Vamos a escoger tus piezas: todo nuevo, sellado y original.' : (esCaja ? '<b>Ya quedó guardada.</b> Revisamos tu caja producto por producto.' : '<b>Ya quedó guardado.</b> Revisamos que todo esté en stock.')}</p></div>
         <div class="paso"><i>2</i><p><b>Puedes escribirnos por WhatsApp</b> al <b>${esc(numerosWhatsapp())}</b>, en horario de ${esc(CONFIG.HORA_ATENCION)}, para confirmar tu pedido. Si pediste fuera de ese horario no pierdes nada esperando: tu ${esCaja ? 'caja' : 'pedido'} ya está guardad${esCaja ? 'a' : 'o'}.</p></div>
@@ -3756,6 +3758,32 @@ function verConfirmacion(numero, pedido){
       <button class="btn-suave" type="button" id="seguirComprando">Volver a la tienda</button>
     </div>`;
   abrirHoja(esMist ? 'Caja misteriosa confirmada' : (esCaja ? 'Caja confirmada' : 'Pedido confirmado'), html);
+  vigilarPago(numero, pedido.telefono);
+}
+
+// Mientras la clienta tenga abierta la confirmación, se pregunta cada 20 s
+// si ya se vio su SINPE (el servidor lo marca solo con el aviso del banco).
+// Así ve «pago recibido» sin escribir a nadie. Se detiene a los 30 min.
+let VIGILA_PAGO = null;
+function vigilarPago(numero, telefono){
+  clearInterval(VIGILA_PAGO);
+  if (MODO_DEMO || !/^AV-[0-9]+$/.test(String(numero)) || !telefono) return;
+  const inicio = Date.now();
+  const revisar = async () => {
+    const caja = document.getElementById('pagoVisto');
+    if (!caja || Date.now() - inicio > 30 * 60000) { clearInterval(VIGILA_PAGO); return; }
+    try {
+      const r = await fetch(CONFIG.API, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+        body: JSON.stringify({ accion:'estado_pedido', numero, telefono }) });
+      const d = await r.json();
+      if (d && d.ok && d.pagado){
+        caja.innerHTML = '<b>Recibimos tu pago.</b> Ya estamos preparando ' + esc(numero) + '. Te avisamos por WhatsApp cuando salga.';
+        caja.classList.remove('oculto');
+        clearInterval(VIGILA_PAGO);
+      }
+    } catch {}
+  };
+  VIGILA_PAGO = setInterval(revisar, 20000);
 }
 
 // Copiar el número de SINPE con un toque — evita errores de tipeo al pasarlo a mano.
