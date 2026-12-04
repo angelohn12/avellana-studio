@@ -3103,7 +3103,7 @@ function verCarrito(){
     ${lineas.map(({p, n}) => {
       const mayor = aplicaMayoreo(p);
       const etiqueta = mayor
-        ? ` <span class="tag-mayoreo">MAYOREO</span><span class="lc-antes">${colones(precioFinal(p))}</span>`
+        ? ` <span class="tag-mayoreo">MAYORISTA</span><span class="lc-antes">${colones(precioFinal(p))}</span>`
         : (Number(p.descuento) > 0 ? ` <span class="tag-descuento">-${Number(p.descuento)}%</span>` : '');
       return `
       <div class="linea-carrito">
@@ -3946,7 +3946,7 @@ function verEncargos(){
     conPrecio.push({ p, n: e.cantidad, mayor });
     estimado += precio * e.cantidad;
     const etiqueta = mayor
-      ? ` <span class="tag-mayoreo">MAYOREO</span><span class="lc-antes">${colones(precioFinal(p))}</span>`
+      ? ` <span class="tag-mayoreo">MAYORISTA</span><span class="lc-antes">${colones(precioFinal(p))}</span>`
       : (Number(p.descuento) > 0 ? ` <span class="tag-descuento">-${Number(p.descuento)}%</span>` : '');
     return `
       <div class="linea-encargo con-precio">
@@ -4237,7 +4237,7 @@ function htmlFamiliaCaja(f, abrirSiempre){
   const precioNormal = f.minN === f.maxN ? colones(f.minN) : 'desde ' + colones(f.minN);
   // Hasta llegar al mínimo se ve el precio normal; al llegar aparece el mayorista
   const bloquePrecio = unidades >= min
-    ? `<div class="cj-precio may${CAJA_RECIEN === f.clave ? ' pup' : ''}">${precioMay} c/u <span class="tag-mayoreo">MAYOREO</span><span class="lc-antes">${precioNormal}</span></div>`
+    ? `<div class="cj-precio may${CAJA_RECIEN === f.clave ? ' pup' : ''}">${precioMay} c/u <span class="tag-mayoreo">MAYORISTA</span><span class="lc-antes">${precioNormal}</span></div>`
     : `<div class="cj-precio">${precioNormal} c/u</div><div class="cj-gana">Con ${min} o más: ${precioMay} c/u</div>`;
   const disp = f.stock >= min
     ? '<span class="etiqueta e-ok">Entrega inmediata</span>'
