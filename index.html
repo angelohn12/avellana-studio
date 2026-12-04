@@ -2053,6 +2053,9 @@ async function cargarCatalogo(){
   // Google: abre la ficha de ese producto apenas carga el catálogo.
   const pedido = new URLSearchParams(location.search).get('p');
   if (pedido && !MODO_DEMO) verProducto(pedido);
+  // Enlace de anuncios (/?ver=stock): abre directo en «Entrega inmediata»,
+  // así quien viene de publicidad solo ve lo que hay en inventario.
+  if (new URLSearchParams(location.search).get('ver') === 'stock'){ ENTREGA_YA = true; actualizarFiltrosActivos(); pintarGrilla(true); }
 
   // Disponibilidad al día (05/11/2026): si solo hubo una copia vieja se avisa y se sigue
   // reintentando; y si la clienta deja la pestaña un rato, al volver se vuelve a leer.
