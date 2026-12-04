@@ -1434,7 +1434,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
     <h2 id="quienesTitulo">Quiénes somos</h2>
     <p>Somos <b>Anyelo y Belén</b>, estudiantes universitarios y apasionados por los negocios. Creamos Avellana Studio para ofrecer maquillaje de calidad a un precio justo en Costa Rica, con un servicio al cliente cercano y responsable.</p>
     <p>Importamos nuestros productos desde Estados Unidos: todos son nuevos, sellados y originales.</p>
-    <p>Así trabajamos: confirmas tu pedido escribiéndonos por WhatsApp, pagas por SINPE Móvil (o en efectivo si retiras), verificamos tu pago y te lo enviamos por Correos de Costa Rica, por mensajería privada (Uber Flash u otras apps de entrega, con costo a cotizar) o lo retiras en nuestro punto.</p>
+    <p>Así trabajamos: confirmas tu pedido escribiéndonos por WhatsApp, pagas por SINPE Móvil (o en efectivo si retiras), verificamos tu pago y te lo enviamos por Correos de Costa Rica, con tu propio repartidor (lo pides y lo pagas tú) o lo retiras en nuestro punto.</p>
     <p>Si tu producto llega dañado o con defecto de fábrica, escríbenos dentro del día siguiente y lo resolvemos.</p>
     <ul class="q-puntos">
       <li>Pago por SINPE Móvil o efectivo</li>
@@ -1476,7 +1476,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
         <p><b>Retiro en nuestro punto — gratis.</b> <span id="pieRetiro"></span> Coordinamos día y hora por WhatsApp.</p>
         <p><b>Correos de Costa Rica.</b> ₡3.500 a todo el país. Entrega estimada de 2 a 3 días hábiles. Te pasamos el número de guía apenas lo despachamos.</p>
         
-        <p><b>Mensajería Uber Flash.</b> El costo varía según tu ubicación. Por WhatsApp te preguntamos si prefieres pedirlo tú misma o si lo pedimos nosotros — en ese caso te pedimos la dirección ahí mismo y te confirmamos el total.</p>
+        <p><b>Tu propio repartidor.</b> Si lo necesitas más rápido, pides tu mensajero o app de entrega y lo pagas directamente. Por WhatsApp coordinamos la hora y el punto de recogida.</p>
         <p>El envío se despacha una vez confirmado el pago.</p>
       </div>
     </details>
@@ -3304,10 +3304,10 @@ function verCheckout(){
         <label class="opcion">
           <input type="radio" name="entrega" value="expres">
           <span class="txt">
-            <span class="t1">Mensajería Uber Flash</span>
-            <span class="t2">El costo depende de tu ubicación — te lo cotizamos por WhatsApp</span>
+            <span class="t1">Tu propio repartidor</span>
+            <span class="t2">Lo pides y lo pagas tú; coordinamos la recogida por WhatsApp</span>
           </span>
-          <span class="pr">A confirmar</span>
+          <span class="pr">Lo pagas tú</span>
         </label>
       </fieldset>
 
@@ -3388,7 +3388,7 @@ function verCheckout(){
 function envioActual(){
   const modo = document.querySelector('input[name="entrega"]:checked')?.value || 'retiro';
   if (modo === 'retiro') return { modo, monto:0, etiqueta:'Envío', texto:'Gratis' };
-  if (modo === 'expres') return { modo, monto:0, etiqueta:'Mensajería Uber Flash', texto:'A confirmar' };
+  if (modo === 'expres') return { modo, monto:0, etiqueta:'Tu propio repartidor', texto:'Lo pagas tú' };
   const canton = $('#canton')?.value || '';
   if (!canton) {
     if (envioGratisAplica()) return { modo, monto:0, etiqueta:'Envío por Correos', texto:'Gratis', gratis:true };
@@ -3423,13 +3423,13 @@ function refrescarTotales(){
     (gratisYa ? ' · envío gratis por tu compra'
       : (CONFIG.ENVIO_GRATIS_ACTIVO && sinMayoreoNiCajas() ? ` · gratis desde ${colones(CONFIG.ENVIO_GRATIS_DESDE)}` : ''));
   $('#montoTotal').textContent    = colones(subtotalPedido() + (e.indefinido ? 0 : e.monto));
-  // Solo Correos necesita dirección en la página — Uber Flash se coordina
+  // Solo Correos necesita dirección en la página — el repartidor propio se coordina
   // aparte por WhatsApp (le preguntamos ahí si lo pide ella o lo pedimos
   // nosotros, y en ese caso la dirección se da por ese medio).
   $('#bloqueDireccion').classList.toggle('oculto', e.modo !== 'correos');
 
   // El medio de pago depende de cómo se entrega: en retiro se puede pagar
-  // en efectivo o SINPE; en envío (Correos o Uber Flash) es solo SINPE,
+  // en efectivo o SINPE; en envío (Correos o repartidor propio) es solo SINPE,
   // porque nadie de la tienda está ahí para recibir efectivo.
   const aviso = $('#avisoFormaPago');
   if (aviso) {
@@ -3534,7 +3534,7 @@ function armarPedido(){
   return {
     entrega: e.modo,
     entregaTexto: e.modo === 'retiro' ? 'Retiro en el punto'
-                : e.modo === 'expres' ? 'Mensajería Uber Flash (a cotizar)'
+                : e.modo === 'expres' ? 'Repartidor propio (lo paga la clienta)'
                 : (e.dentroGAM ? 'Correos · dentro del GAM' : 'Correos · fuera del GAM'),
     nombre:    $('#nombre').value.trim(),
     telefono:  telefonoLimpio($('#telefono').value),
