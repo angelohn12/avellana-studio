@@ -84,6 +84,7 @@ const CONFIG = {
 
   ENVIO_GAM: 3000,                  // Correos dentro del Gran Área Metropolitana
   ENVIO_FUERA: 3500,                // Correos fuera del GAM
+  ENVIO_GRATIS_ACTIVO: false,      // 04/12/2026: Anyelo quitó el envío gratis (true lo vuelve a mostrar)
   ENVIO_GRATIS_DESDE: 50000,        // Correos gratis en compras AL DETALLE desde este monto (sin mayoreo, cajas
                                     // ni caja misteriosa) — se reemplaza por el que manda el servidor
 
@@ -1302,7 +1303,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
 
 <div id="bandaDemo" class="banda-demo oculto"></div>
 
-<aside class="franja" aria-label="Avisos de la tienda"><div class="franja-pista" id="franjaPista"><div class="franja-grupo"><span>Envíos a todo el país</span><span>Retiro gratis en San José</span><span>Envío gratis por Correos desde ₡50.000</span><span>Al por mayor desde 5 productos surtidos</span></div></div></aside>
+<aside class="franja" aria-label="Avisos de la tienda"><div class="franja-pista" id="franjaPista"><div class="franja-grupo"><span>Envíos a todo el país</span><span>Retiro gratis en San José</span><span>Al por mayor desde 5 productos surtidos</span></div></div></aside>
 
 <header>
   <div class="wrap barra">
@@ -1474,7 +1475,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
       <div class="detalle">
         <p><b>Retiro en nuestro punto — gratis.</b> <span id="pieRetiro"></span> Coordinamos día y hora por WhatsApp.</p>
         <p><b>Correos de Costa Rica.</b> ₡3.000 dentro del Gran Área Metropolitana y ₡3.500 fuera del GAM. Entrega estimada de 2 a 3 días hábiles. Te pasamos el número de guía apenas lo despachamos.</p>
-        <p><b>Envío gratis por Correos</b> en compras al detalle desde <span id="pieEnvioGratis">₡50.000</span>. No aplica a cajas ni a compras al por mayor.</p>
+        
         <p><b>Mensajería Uber Flash.</b> El costo varía según tu ubicación. Por WhatsApp te preguntamos si prefieres pedirlo tú misma o si lo pedimos nosotros — en ese caso te pedimos la dirección ahí mismo y te confirmamos el total.</p>
         <p>El envío se despacha una vez confirmado el pago.</p>
       </div>
@@ -3148,12 +3149,12 @@ const etiquetaResumen = () => enModoCaja() ? 'Caja' : (enModoMist() ? 'Caja mist
    solo compras AL DETALLE — sin mayoreo, sin cajas, sin caja misteriosa — desde
    CONFIG.ENVIO_GRATIS_DESDE, y solo por Correos. */
 const sinMayoreoNiCajas = () => !enModoCaja() && !enModoMist() && !hayMayoreoEnCarrito();
-const envioGratisAplica = () => sinMayoreoNiCajas() && subtotalPedido() >= CONFIG.ENVIO_GRATIS_DESDE;
+const envioGratisAplica = () => CONFIG.ENVIO_GRATIS_ACTIVO && sinMayoreoNiCajas() && subtotalPedido() >= CONFIG.ENVIO_GRATIS_DESDE;
 
 // La fila "Envío" del carrito: cuánto falta para que sea gratis, o que ya lo es
 function filaEnvioCarrito(){
   const sub = subtotal();
-  if (hayMayoreoEnCarrito()){
+  if (hayMayoreoEnCarrito() || !CONFIG.ENVIO_GRATIS_ACTIVO){
     return `<div class="r-fila"><span>Envío</span><span>Se calcula en el siguiente paso</span></div>`;
   }
   const pct = Math.max(0, Math.min(100, Math.round(sub / CONFIG.ENVIO_GRATIS_DESDE * 100)));
@@ -3234,7 +3235,7 @@ function pintarFranja(){
   const mensajes = [
     'Envíos a todo el país',
     'Retiro gratis en San José',
-    'Envío gratis por Correos desde ' + colones(CONFIG.ENVIO_GRATIS_DESDE),
+    ...(CONFIG.ENVIO_GRATIS_ACTIVO ? ['Envío gratis por Correos desde ' + colones(CONFIG.ENVIO_GRATIS_DESDE)] : []),
     'Al por mayor desde ' + CONFIG.MINIMO_SURTIDO + ' productos surtidos'
   ];
   const grupo = (adorno) => '<div class="franja-grupo"' + (adorno ? ' aria-hidden="true"' : '') + '>' +
@@ -3420,7 +3421,7 @@ function refrescarTotales(){
   const t2C = $('#t2Correos');
   if (t2C) t2C.textContent = 'Entrega de 2 a 3 días hábiles, con número de guía' +
     (gratisYa ? ' · envío gratis por tu compra'
-      : (sinMayoreoNiCajas() ? ` · gratis desde ${colones(CONFIG.ENVIO_GRATIS_DESDE)}` : ''));
+      : (CONFIG.ENVIO_GRATIS_ACTIVO && sinMayoreoNiCajas() ? ` · gratis desde ${colones(CONFIG.ENVIO_GRATIS_DESDE)}` : ''));
   $('#montoTotal').textContent    = colones(subtotalPedido() + (e.indefinido ? 0 : e.monto));
   // Solo Correos necesita dirección en la página — Uber Flash se coordina
   // aparte por WhatsApp (le preguntamos ahí si lo pide ella o lo pedimos
