@@ -1053,6 +1053,11 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 .opcion .t1{font-size:13.5px;font-weight:500;color:var(--tinta);line-height:1.35}
 .opcion .t2{font-size:11.5px;color:var(--tinta-3);line-height:1.45;margin-top:3px}
 .opcion .pr{font-size:13px;font-weight:500;color:var(--tinta);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 05/12/2026: envío a domicilio es LA opción; retiro y repartidor propio quedan detrás de un enlace chico */
+.ver-otras{display:block;margin:10px auto 0;padding:4px 0;background:none;border:0;font:inherit;font-size:12px;color:var(--tinta-3);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.otras-entregas{margin-top:8px}
+.otras-entregas .opcion{padding-top:10px;padding-bottom:10px}
+.otras-entregas .opcion .t1{font-size:12.5px;color:var(--tinta-2)}
 
 .campos{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .campo{display:flex;flex-direction:column;gap:5px}
@@ -3316,6 +3321,8 @@ function verCheckout(){
           <span class="pr" id="prContra">Desde ${colones(CONFIG.ENVIO_CONTRA_GAM)}</span>
         </label>` : ''}
 
+        <button type="button" class="ver-otras" id="verOtras" aria-expanded="false" aria-controls="otrasEntregas">Otras formas de entrega</button>
+        <div id="otrasEntregas" class="otras-entregas oculto">
         <label class="opcion">
           <input type="radio" name="entrega" value="retiro">
           <span class="txt">
@@ -3333,6 +3340,7 @@ function verCheckout(){
           </span>
           <span class="pr">Lo pagas tú</span>
         </label>
+        </div>
       </fieldset>
 
       <div id="bloqueDireccion" class="grupo oculto">
@@ -3487,6 +3495,15 @@ function refrescarTotales(){
 }
 
 function prepararFormulario(){
+  const verOtras = $('#verOtras');
+  if (verOtras) verOtras.addEventListener('click', () => {
+    const caja = $('#otrasEntregas'); const abrir = caja.classList.contains('oculto');
+    caja.classList.toggle('oculto', !abrir); verOtras.setAttribute('aria-expanded', String(abrir));
+    verOtras.textContent = abrir ? 'Ocultar otras formas de entrega' : 'Otras formas de entrega';
+    // Si se cierra con una opción escondida marcada, vuelve a envío a domicilio
+    const marcada = $('input[name="entrega"]:checked');
+    if (!abrir && marcada && caja.contains(marcada)) { const c = $('input[name="entrega"][value="correos"]'); c.checked = true; c.dispatchEvent(new Event('change')); }
+  });
   $$('input[name="entrega"]').forEach(r => r.addEventListener('change', refrescarTotales));
 
   $('#provincia').addEventListener('change', (ev) => {
