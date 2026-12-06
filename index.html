@@ -1108,6 +1108,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
   padding:9px 0;border-top:1px solid var(--linea-suave);
 }
 .sinpe-fila:first-of-type{border-top:0;padding-top:0}
+.sinpe-fila>div{text-align:left;min-width:0}
 .sinpe-nombre{font-size:12.5px;color:var(--tinta-2)}
 .sinpe-numero{
   font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:16px;font-weight:500;color:var(--tinta);
@@ -1468,10 +1469,10 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
       <div class="detalle">
         <ol>
           <li>Elige tus productos y agrégalos al carrito.</li>
-          <li>Confirma el pedido con tu nombre y WhatsApp. Tu pedido queda registrado y apartamos tus productos.</li>
-          <li>Puedes escribirnos al <b class="numerosWhats"></b> para confirmar tu pedido y el método de entrega.</li>
-          <li>Allí te indicamos el monto total y el número de SINPE Móvil para pagar. Si retiras en nuestro punto, también puedes pagar en efectivo al retirar.</li>
-          <li>Cuando verificamos el pago, coordinamos la entrega o el envío. Si es envío a domicilio, te pasamos el número de guía.</li>
+          <li>Confirma el pedido con tu nombre, WhatsApp y dirección.</li>
+          <li>Te mostramos el monto y el número de SINPE Móvil para pagar de una vez. En la descripción del SINPE pones tu número de pedido.</li>
+          <li>Apenas llega tu pago, preparamos tu envío y te pasamos el número de guía. Si retiras en nuestro punto, también puedes pagar en efectivo.</li>
+          <li>¿Dudas? Escríbenos al <b class="numerosWhats"></b>.</li>
         </ol>
       </div>
     </details>
@@ -1480,7 +1481,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
       <summary>Formas de pago</summary>
       <div class="detalle">
         <p>Recibimos <b>SINPE Móvil</b>. Si retiras en nuestro punto, también puedes pagar en <b>efectivo</b> al retirar.</p>
-        <p>El número para el SINPE y el monto exacto te los indicamos por WhatsApp en esa misma conversación. No te vamos a pedir datos de tarjeta ni de cuenta bancaria por esta página.</p>
+        <p>Al confirmar tu pedido te mostramos el número de SINPE Móvil y el monto exacto. No te vamos a pedir datos de tarjeta ni de cuenta bancaria por esta página.</p>
       </div>
     </details>
 
@@ -3469,10 +3470,12 @@ function refrescarTotales(){
   const aviso = $('#avisoFormaPago');
   if (aviso) {
     aviso.innerHTML = e.modo === 'retiro'
-      ? `<b>Cómo se paga.</b> Al confirmar, escríbenos al <b>${esc(numerosWhatsapp())}</b> para confirmar tu pedido. Allí te indicamos el monto total a pagar por <b>SINPE Móvil</b>. También puedes pagar en <b>efectivo</b> al retirar.`
+      ? `<b>Cómo se paga.</b> Al confirmar te mostramos el número de <b>SINPE Móvil</b> y el monto para pagar de una vez. También puedes pagar en <b>efectivo</b> al retirar.`
       : e.modo === 'contra_entrega'
         ? `<b>Cómo se paga.</b> Al confirmar, escríbenos al <b>${esc(numerosWhatsapp())}</b> para confirmar tu pedido y tu dirección. Pagas <b>al recibir</b>, por SINPE Móvil o efectivo, el monto total que incluye el 3 % de contra entrega. Lo llevamos a tu casa.`
-        : `<b>Cómo se paga.</b> Al confirmar, escríbenos al <b>${esc(numerosWhatsapp())}</b> para confirmar tu pedido. Allí te indicamos el monto total a pagar por <b>SINPE Móvil</b>. Despachamos cuando verificamos el pago.`;
+        : e.modo === 'expres'
+          ? `<b>Cómo se paga.</b> Al confirmar, escríbenos al <b>${esc(numerosWhatsapp())}</b> para coordinar la recogida. Allí te indicamos el monto total a pagar por <b>SINPE Móvil</b>.`
+          : `<b>Cómo se paga.</b> Al confirmar te mostramos el número de <b>SINPE Móvil</b> y el monto exacto para pagar de una vez. Apenas llega tu pago, preparamos tu envío.`;
     if (enModoMist()) {
       // La misteriosa se arma después, con el pago hecho: nunca antes
       const inmediata = MIST.entrega === 'inmediata';
@@ -3765,8 +3768,27 @@ function verConfirmacion(numero, pedido){
     : pedido.entrega === 'contra_entrega'
       ? `<b>Pagas al recibir el pedido</b>, por SINPE Móvil o efectivo, con el monto total que te confirmamos (incluye el 3 % de contra entrega). No hace falta pagar nada antes.`
     : esRetiro
-      ? `<b>Pagas al retirar</b>, en efectivo o SINPE Móvil. Si prefieres adelantar el pago por SINPE, te indicamos los datos por WhatsApp.`
-      : `<b>Allí te indicamos el número de SINPE Móvil</b> y el monto exacto en esa misma conversación${pedido.entrega === 'expres' ? ' (el envío se cotiza aparte)' : ''}. Despachamos cuando verificamos el pago.`;
+      ? `<b>Paga por SINPE Móvil</b> con los datos de abajo, o en efectivo al retirar.`
+      : pedido.entrega === 'expres'
+        ? `<b>Allí te indicamos el número de SINPE Móvil</b> y el monto exacto en esa misma conversación (el envío se cotiza aparte). Despachamos cuando verificamos el pago.`
+        : `<b>Paga ahora por SINPE Móvil</b> con los datos de abajo. Apenas llegue tu pago, lo preparamos.`;
+  // 05/12/2026 (Anyelo): pago directo por SINPE en pedidos normales, sin esperar a WhatsApp.
+  // Se muestra solo el SINPE de Anyelo: es el que el sistema detecta solo (SMS del BAC).
+  const pagoDirecto = !esCaja && (pedido.entrega === 'correos' || esRetiro) && Array.isArray(pedido.sinpe) && pedido.sinpe.length;
+  const sinpe = pagoDirecto ? pedido.sinpe[0] : null;
+  const primerNombre = String(pedido.nombre || '').trim().split(/\s+/)[0] || '';
+  const detalleSinpe = `${numero} ${primerNombre}`.trim();
+  const cajaSinpe = sinpe ? `
+      <div class="sinpe-caja">
+        <p class="sinpe-titulo">Paga por SINPE Móvil</p>
+        <div class="sinpe-fila"><div><div class="sinpe-nombre">Monto</div><div class="sinpe-numero">${colones(pedido.total)}</div></div>
+          <button type="button" class="sinpe-copiar" data-copiar="${esc(String(pedido.total))}">Copiar</button></div>
+        <div class="sinpe-fila"><div><div class="sinpe-nombre">Número · a nombre de ${esc(sinpe.nombre)}</div><div class="sinpe-numero">${esc(sinpe.numero)}</div></div>
+          <button type="button" class="sinpe-copiar" data-copiar="${esc(sinpe.numero)}">Copiar</button></div>
+        <div class="sinpe-fila"><div><div class="sinpe-nombre">En la descripción del SINPE escribe</div><div class="sinpe-numero">${esc(detalleSinpe)}</div></div>
+          <button type="button" class="sinpe-copiar" data-copiar="${esc(detalleSinpe)}">Copiar</button></div>
+        <p class="sinpe-nota">Con el número de pedido en la descripción sabemos que el pago es tuyo. Cuando llegue, esta pantalla te lo confirma sola.</p>
+      </div>` : '';
   const pasoEntrega = esMist
     ? (pedido.inmediata
         ? `<b>Tu caja misteriosa sale de entrega inmediata:</b> la armamos apenas esté el pago y coordinamos ${esRetiro ? 'el retiro' : 'el envío'} por WhatsApp.`
@@ -3788,8 +3810,9 @@ function verConfirmacion(numero, pedido){
 
       <div class="pasos">
         <div class="paso"><i>1</i><p>${esMist ? '<b>Ya quedó guardada.</b> Vamos a escoger tus piezas: todo nuevo, sellado y original.' : (esCaja ? '<b>Ya quedó guardada.</b> Revisamos tu caja producto por producto.' : '<b>Ya quedó guardado.</b> Revisamos que todo esté en stock.')}</p></div>
-        <div class="paso"><i>2</i><p><b>Puedes escribirnos por WhatsApp</b> al <b>${esc(numerosWhatsapp())}</b>, en horario de ${esc(CONFIG.HORA_ATENCION)}, para confirmar tu pedido. Si pediste fuera de ese horario no pierdes nada esperando: tu ${esCaja ? 'caja' : 'pedido'} ya está guardad${esCaja ? 'a' : 'o'}.</p></div>
-        <div class="paso"><i>3</i><p>${pasoPago}</p></div>
+        ${pagoDirecto ? `<div class="paso"><i>2</i><p>${pasoPago}</p></div>` : `<div class="paso"><i>2</i><p><b>Escríbenos por WhatsApp</b> al <b>${esc(numerosWhatsapp())}</b> para confirmar tu ${esCaja ? 'caja' : 'pedido'}. Atendemos de ${esc(CONFIG.HORA_ATENCION)}; si nos escribes fuera de ese horario, te respondemos apenas estemos en línea (muchas veces antes).</p></div>
+        <div class="paso"><i>3</i><p>${pasoPago}</p></div>`}
+        ${pagoDirecto ? `<div class="paso"><i>3</i><p><b>¿Alguna duda?</b> Escríbenos por WhatsApp al <b>${esc(numerosWhatsapp())}</b>. Atendemos de ${esc(CONFIG.HORA_ATENCION)}; si es fuera de ese horario, te respondemos apenas estemos en línea (muchas veces antes).</p></div>` : ''}
         <div class="paso"><i>4</i><p>${pasoEntrega}</p></div>
       </div>
 
@@ -3798,15 +3821,16 @@ function verConfirmacion(numero, pedido){
         <div class="r-fila"><span>${esc(pedido.entregaTexto)}</span><span>${pedido.entrega === 'expres' ? 'A confirmar' : (pedido.envio ? colones(pedido.envio) : 'Gratis')}</span></div>
         <div class="r-fila grande"><span>Total${pedido.entrega === 'expres' ? ' parcial' : ''}</span><span>${colones(pedido.total)}</span></div>
       </div>
+${cajaSinpe}
 
 
       ${MODO_DEMO ? `<div class="aviso"><b>Vista de prueba.</b> Este pedido no se guardó en ningún lado — la tienda todavía no está conectada.</div>` : ''}
 
-      <p style="margin:18px 0 8px;font-size:12.5px;color:var(--tinta-2);text-align:center">¿Quieres adelantar la conversación? Escríbenos por WhatsApp:</p>
+      ${pagoDirecto ? `<p class="enlace-wa">¿Alguna duda? <a href="https://wa.me/${esc(CONFIG.WHATSAPP)}?text=${texto}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>` : `<p style="margin:18px 0 8px;font-size:12.5px;color:var(--tinta-2);text-align:center">¿Quieres adelantar la conversación? Escríbenos por WhatsApp:</p>
       <div class="wa-dos">
         <a class="btn-grande" style="display:block;text-align:center;text-decoration:none"
            href="https://wa.me/${esc(CONFIG.WHATSAPP)}?text=${texto}" target="_blank" rel="noopener">Escribir por WhatsApp · ${esc(CONFIG.WHATSAPP_VISIBLE)}</a>
-      </div>
+      </div>`}
       <button class="btn-suave" type="button" id="seguirComprando">Volver a la tienda</button>
     </div>`;
   abrirHoja(esMist ? 'Caja misteriosa confirmada' : (esCaja ? 'Caja confirmada' : 'Pedido confirmado'), html);
@@ -3842,7 +3866,7 @@ function vigilarPago(numero, telefono){
 async function copiarSinpe(numero, boton){
   const textoOriginal = boton.textContent;
   try {
-    await navigator.clipboard.writeText(numero.replace(/\s/g, ''));
+    await navigator.clipboard.writeText(/^[\d\s]+$/.test(numero) ? numero.replace(/\s/g, '') : numero);
     boton.textContent = 'Copiado ✓';
   } catch {
     brindis('No se pudo copiar — cópialo a mano: ' + numero);
