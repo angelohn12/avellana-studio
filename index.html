@@ -1579,7 +1579,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
       <summary>Tus datos</summary>
       <div class="detalle">
         <p><b>No guardamos nada hasta que confirmes tu pedido.</b> Mientras ves productos y armas tu carrito no se registra nada en ningún lado — el carrito vive solo en tu dispositivo.</p>
-        <p>Al confirmar pedimos únicamente tu nombre, tu WhatsApp y —solo si eliges envío— tu dirección, provincia, cantón y el nombre de quien recibe. <b>Usamos estos datos únicamente para coordinar y entregar tu pedido.</b></p>
+        <p>Al confirmar pedimos únicamente tu nombre, tu número de teléfono y —solo si eliges envío— tu dirección, provincia, cantón y el nombre de quien recibe. <b>Usamos estos datos únicamente para coordinar y entregar tu pedido.</b></p>
         <p>No hay cuentas ni contraseñas. No usamos cookies de rastreo ni publicidad. No compartimos tu información con nadie, y no te vamos a escribir para venderte nada que no hayas pedido.</p>
       </div>
     </details>
@@ -3384,7 +3384,7 @@ function verCheckout(){
             <span class="error oculto" data-error="nombre">Escribe tu nombre</span>
           </div>
           <div class="campo ancho">
-            <label for="telefono">WhatsApp</label>
+            <label for="telefono">Número de teléfono</label>
             <input type="tel" id="telefono" name="telefono" inputmode="numeric" autocomplete="tel" placeholder="8888 8888">
             <span class="error oculto" data-error="telefono">Escribe un número de 8 dígitos</span>
           </div>
@@ -4095,7 +4095,7 @@ function verCheckoutEncargo(){
             <span class="error oculto" data-error="enNombre">Escribe tu nombre</span>
           </div>
           <div class="campo ancho">
-            <label for="enTelefono">WhatsApp</label>
+            <label for="enTelefono">Número de teléfono</label>
             <input type="tel" id="enTelefono" name="telefono" inputmode="numeric" autocomplete="tel" placeholder="8888 8888">
             <span class="error oculto" data-error="enTelefono">Escribe un número de 8 dígitos</span>
           </div>
