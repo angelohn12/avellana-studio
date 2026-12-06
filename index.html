@@ -87,6 +87,7 @@ const CONFIG = {
   ENVIO_CONTRA_GAM: 3250,           // Contra entrega dentro del GAM (Moving)
   ENVIO_CONTRA_FUERA: 3650,         // Contra entrega fuera del GAM (Moving)
   RECARGO_CONTRA: 0.03,             // Recargo de contra entrega: 3 % sobre producto + envío
+  CONTRA_ENTREGA_ACTIVO: false,     // 05/12/2026: apagado por decisión de Anyelo; poner true para volver a ofrecerlo
   ENVIO_GRATIS_ACTIVO: false,      // 04/12/2026: Anyelo quitó el envío gratis (true lo vuelve a mostrar)
   ENVIO_GRATIS_DESDE: 50000,        // Correos gratis en compras AL DETALLE desde este monto (sin mayoreo, cajas
                                     // ni caja misteriosa) — se reemplaza por el que manda el servidor
@@ -1442,7 +1443,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
     <h2 id="quienesTitulo">Quiénes somos</h2>
     <p>Somos <b>Anyelo y Belén</b>, estudiantes universitarios y apasionados por los negocios. Creamos Avellana Studio para ofrecer maquillaje de calidad a un precio justo en Costa Rica, con un servicio al cliente cercano y responsable.</p>
     <p>Importamos nuestros productos desde Estados Unidos: todos son nuevos, sellados y originales.</p>
-    <p>Así trabajamos: confirmas tu pedido escribiéndonos por WhatsApp, pagas por SINPE Móvil (o al recibir, si eliges pago contra entrega) y te lo enviamos por mensajería a tu casa, a todo el país. También puedes retirarlo en nuestro punto o mandar tu propio repartidor.</p>
+    <p>Así trabajamos: confirmas tu pedido escribiéndonos por WhatsApp, pagas por SINPE Móvil y te lo enviamos por mensajería a tu casa, a todo el país. También puedes retirarlo en nuestro punto o mandar tu propio repartidor.</p>
     <p>Si tu producto llega dañado o con defecto de fábrica, escríbenos dentro del día siguiente y lo resolvemos.</p>
     <ul class="q-puntos">
       <li>Pago por SINPE Móvil o efectivo</li>
@@ -1482,7 +1483,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
       <summary>Envíos y entregas</summary>
       <div class="detalle">
         <p><b>Retiro en nuestro punto — gratis.</b> <span id="pieRetiro"></span> Coordinamos día y hora por WhatsApp.</p>
-        <p><b>Envío por paquetería.</b> Dentro del GAM ₡3.390 y fuera del GAM ₡3.650. Recogemos en nuestra casa y te pasamos el número de guía apenas lo despachamos. Con <b>pago contra entrega</b> pagas al recibir el pedido, con un 3 % extra sobre el producto y el envío.</p>
+        <p><b>Envío por paquetería.</b> Dentro del GAM ₡3.390 y fuera del GAM ₡3.650. Recogemos en nuestra casa y te pasamos el número de guía apenas lo despachamos.</p>
         
         <p><b>Tu propio repartidor.</b> Si lo necesitas más rápido, pides tu mensajero o app de entrega y lo pagas directamente. Por WhatsApp coordinamos la hora y el punto de recogida.</p>
         <p>El envío se despacha una vez confirmado el pago.</p>
@@ -3305,6 +3306,7 @@ function verCheckout(){
           <span class="pr" id="prCorreos">${envioGratisAplica() ? 'Gratis' : colones(CONFIG.ENVIO_GAM)}</span>
         </label>
 
+        ${CONFIG.CONTRA_ENTREGA_ACTIVO ? `
         <label class="opcion">
           <input type="radio" name="entrega" value="contra_entrega">
           <span class="txt">
@@ -3312,7 +3314,7 @@ function verCheckout(){
             <span class="t2">Pagas al recibir el pedido, por SINPE Móvil o efectivo. Incluye un 3 % sobre producto y envío.</span>
           </span>
           <span class="pr" id="prContra">Desde ${colones(CONFIG.ENVIO_CONTRA_GAM)}</span>
-        </label>
+        </label>` : ''}
 
         <label class="opcion">
           <input type="radio" name="entrega" value="retiro">
