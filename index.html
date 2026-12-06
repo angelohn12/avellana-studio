@@ -2689,7 +2689,7 @@ function htmlDetalleProducto(p){
     ${p.medida ? `<div class="detalle-medida">${esc(p.medida)}</div>` : ''}
     ${p.descripcion ? `<p class="detalle-descripcion">${esc(p.descripcion)}</p>` : ''}
     <div class="detalle-control">${control}</div>
-    ${bloqueWhatsApp('¡Hola! Quisiera información de: ' + (p.marca ? p.marca + ' ' : '') + p.nombre + (p.tono ? ', tono ' + p.tono : '') + '. ¿Tienen disponible?', '¿Dudas de este producto? Pregúntanos')}
+    ${enlaceWhatsAppChico('¡Hola! Quisiera información de: ' + (p.marca ? p.marca + ' ' : '') + p.nombre + (p.tono ? ', tono ' + p.tono : '') + '. ¿Tienen disponible?', '¿Dudas de este producto?')}
   </div>`;
 }
 
