@@ -695,10 +695,9 @@ body.menu-abierto{overflow:hidden}
 }
 .aviso-mayoreo b{font-weight:600}
 /* Aviso de que el carrito (entrega inmediata) y la lista de encargos son cosas distintas */
-.aviso-tipo{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.45;margin-bottom:10px;background:#F6EEF1;color:#6E1D3B;border:1px solid #E8D3DB}
-.aviso-tipo b{font-weight:600}
-.aviso-tipo .at-icono{flex:0 0 auto}
-.aviso-tipo button{display:block;margin-top:6px;background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;cursor:pointer}
+.aviso-tipo{border-left:2px solid #6E1D3B;padding:1px 0 1px 12px;margin:0 0 16px;font-size:12.5px;line-height:1.55;color:var(--tinta-2)}
+.aviso-tipo b{font-weight:600;color:var(--tinta)}
+.aviso-tipo button{display:inline;margin-left:4px;background:none;border:0;padding:0;font:inherit;font-weight:500;color:#6E1D3B;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .aviso-mayoreo .am-icono{flex:0 0 auto;font-weight:600}
 
 /* Tarjeta e nombre de producto también abren la ficha de detalle */
@@ -1109,6 +1108,8 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 }
 .sinpe-fila:first-of-type{border-top:0;padding-top:0}
 .sinpe-fila>div{text-align:left;min-width:0}
+.intro-pago{margin:6px 0 4px;text-align:center;font-size:14.5px;line-height:1.5;color:var(--tinta-2)}
+.intro-pago b{color:var(--tinta)}
 .sinpe-nombre{font-size:12.5px;color:var(--tinta-2)}
 .sinpe-numero{
   font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:16px;font-weight:500;color:var(--tinta);
@@ -3119,7 +3120,7 @@ function verCarrito(){
   };
   const nEncAviso = totalEncargos();
   const html = `
-    <div class="aviso-tipo"><span class="at-icono" aria-hidden="true">🛍️</span><div><b>Este carrito es solo de entrega inmediata</b> (productos que tenemos en mano).${nEncAviso ? `<br>Además tienes <b>${nEncAviso} ${nEncAviso === 1 ? 'producto' : 'productos'} por encargo</b> en otra lista: se piden aparte y llegan en ${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles.<button type="button" id="verMisEncargos">Ver mis encargos</button>` : `<br>Los productos por encargo se piden aparte y llegan en ${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles.`}</div></div>
+    <div class="aviso-tipo"><b>Entrega inmediata:</b> todo lo de este carrito lo tenemos en mano.${nEncAviso ? ` Tus ${nEncAviso} ${nEncAviso === 1 ? 'producto' : 'productos'} por encargo van en otra lista.<button type="button" id="verMisEncargos">Ver encargos</button>` : ` Lo que va por encargo se pide aparte (${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles).`}</div>
     ${avisoMayoreoHtml(lineas.map(({ p, n }) => ({ p, n, mayor: aplicaMayoreo(p) })), true)}
     ${lineas.map(({p, n}) => {
       const mayor = aplicaMayoreo(p);
@@ -3768,10 +3769,10 @@ function verConfirmacion(numero, pedido){
     : pedido.entrega === 'contra_entrega'
       ? `<b>Pagas al recibir el pedido</b>, por SINPE Móvil o efectivo, con el monto total que te confirmamos (incluye el 3 % de contra entrega). No hace falta pagar nada antes.`
     : esRetiro
-      ? `<b>Paga por SINPE Móvil</b> con los datos de abajo, o en efectivo al retirar.`
+      ? `<b>Paga por SINPE Móvil</b> con los datos de arriba, o en efectivo al retirar.`
       : pedido.entrega === 'expres'
         ? `<b>Allí te indicamos el número de SINPE Móvil</b> y el monto exacto en esa misma conversación (el envío se cotiza aparte). Despachamos cuando verificamos el pago.`
-        : `<b>Paga ahora por SINPE Móvil</b> con los datos de abajo. Apenas llegue tu pago, lo preparamos.`;
+        : `<b>Paga por SINPE Móvil</b> con los datos de arriba.`;
   // 05/12/2026 (Anyelo): pago directo por SINPE en pedidos normales, sin esperar a WhatsApp.
   // Se muestra solo el SINPE de Anyelo: es el que el sistema detecta solo (SMS del BAC).
   const pagoDirecto = !esCaja && (pedido.entrega === 'correos' || esRetiro) && Array.isArray(pedido.sinpe) && pedido.sinpe.length;
@@ -3798,22 +3799,25 @@ function verConfirmacion(numero, pedido){
     : `<b>${esRetiro ? 'Coordinamos el retiro' : 'Lo enviamos'}</b>${pedido.entrega === 'correos' ? ' y te pasamos el número de guía' : ''}.`;
   const html = `
     <div class="listo">
-      <div class="marca-ok">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4F5630" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6.5"/></svg>
-      </div>
-      <h3>${esMist ? 'Caja misteriosa recibida' : (esCaja ? 'Caja recibida' : 'Pedido recibido')}</h3>
+      <div class="marca-ok" id="marcaPago">${pagoDirecto ? ICONO_RELOJ : ICONO_OK}</div>
+      <h3 id="tituloListo">${pagoDirecto ? (esRetiro ? 'Tu pedido está apartado' : 'Falta tu pago') : (esMist ? 'Caja misteriosa recibida' : (esCaja ? 'Caja recibida' : 'Pedido recibido'))}</h3>
       <div class="num">${esc(numero)} · ${esc(fecha)}</div>
+      ${pagoDirecto ? `<p class="intro-pago" id="introPago">${esRetiro
+        ? `Págalo por SINPE Móvil para dejarlo confirmado, o en efectivo al retirar.`
+        : `Tu pedido <b>${esc(numero)}</b> está apartado. <b>Págalo por SINPE Móvil para confirmarlo.</b>`}</p>` : ''}
 
       ${pedido.repetido ? `<div class="aviso ok" style="margin:0 0 14px"><b>${esCaja ? 'Tu caja ya había entrado' : 'Tu pedido ya había entrado'}</b> — no se duplicó. Es el mismo ${esc(numero)}.</div>` : ''}
 
       <div class="aviso ok oculto" id="pagoVisto" role="status" style="margin:0 0 14px"></div>
+${cajaSinpe}
 
       <div class="pasos">
-        <div class="paso"><i>1</i><p>${esMist ? '<b>Ya quedó guardada.</b> Vamos a escoger tus piezas: todo nuevo, sellado y original.' : (esCaja ? '<b>Ya quedó guardada.</b> Revisamos tu caja producto por producto.' : '<b>Ya quedó guardado.</b> Revisamos que todo esté en stock.')}</p></div>
-        ${pagoDirecto ? `<div class="paso"><i>2</i><p>${pasoPago}</p></div>` : `<div class="paso"><i>2</i><p><b>Escríbenos por WhatsApp</b> al <b>${esc(numerosWhatsapp())}</b> para confirmar tu ${esCaja ? 'caja' : 'pedido'}. Atendemos de ${esc(CONFIG.HORA_ATENCION)}; si nos escribes fuera de ese horario, te respondemos apenas estemos en línea (muchas veces antes).</p></div>
-        <div class="paso"><i>3</i><p>${pasoPago}</p></div>`}
-        ${pagoDirecto ? `<div class="paso"><i>3</i><p><b>¿Alguna duda?</b> Escríbenos por WhatsApp al <b>${esc(numerosWhatsapp())}</b>. Atendemos de ${esc(CONFIG.HORA_ATENCION)}; si es fuera de ese horario, te respondemos apenas estemos en línea (muchas veces antes).</p></div>` : ''}
-        <div class="paso"><i>4</i><p>${pasoEntrega}</p></div>
+        ${pagoDirecto ? `<div class="paso"><i>1</i><p>${pasoPago}</p></div>
+        <div class="paso"><i>2</i><p><b>Te lo confirmamos.</b> Apenas llega tu pago, esta pantalla cambia sola a «Pedido confirmado».</p></div>
+        <div class="paso"><i>3</i><p>${pasoEntrega}</p></div>` : `<div class="paso"><i>1</i><p>${esMist ? '<b>Ya quedó guardada.</b> Vamos a escoger tus piezas: todo nuevo, sellado y original.' : (esCaja ? '<b>Ya quedó guardada.</b> Revisamos tu caja producto por producto.' : '<b>Ya quedó guardado.</b> Revisamos que todo esté en stock.')}</p></div>
+        <div class="paso"><i>2</i><p><b>Escríbenos por WhatsApp</b> al <b>${esc(numerosWhatsapp())}</b> para confirmar tu ${esCaja ? 'caja' : 'pedido'}. Atendemos de ${esc(CONFIG.HORA_ATENCION)}; si nos escribes fuera de ese horario, te respondemos apenas estemos en línea (muchas veces antes).</p></div>
+        <div class="paso"><i>3</i><p>${pasoPago}</p></div>
+        <div class="paso"><i>4</i><p>${pasoEntrega}</p></div>`}
       </div>
 
       <div class="resumen">
@@ -3821,19 +3825,18 @@ function verConfirmacion(numero, pedido){
         <div class="r-fila"><span>${esc(pedido.entregaTexto)}</span><span>${pedido.entrega === 'expres' ? 'A confirmar' : (pedido.envio ? colones(pedido.envio) : 'Gratis')}</span></div>
         <div class="r-fila grande"><span>Total${pedido.entrega === 'expres' ? ' parcial' : ''}</span><span>${colones(pedido.total)}</span></div>
       </div>
-${cajaSinpe}
 
 
       ${MODO_DEMO ? `<div class="aviso"><b>Vista de prueba.</b> Este pedido no se guardó en ningún lado — la tienda todavía no está conectada.</div>` : ''}
 
-      ${pagoDirecto ? `<p class="enlace-wa">¿Alguna duda? <a href="https://wa.me/${esc(CONFIG.WHATSAPP)}?text=${texto}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>` : `<p style="margin:18px 0 8px;font-size:12.5px;color:var(--tinta-2);text-align:center">¿Quieres adelantar la conversación? Escríbenos por WhatsApp:</p>
+      ${pagoDirecto ? `<p class="enlace-wa">¿Alguna duda? <a href="https://wa.me/${esc(CONFIG.WHATSAPP)}?text=${texto}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><br>Atendemos de ${esc(CONFIG.HORA_ATENCION)}; si es fuera de ese horario, te respondemos apenas estemos en línea (muchas veces antes).</p>` : `<p style="margin:18px 0 8px;font-size:12.5px;color:var(--tinta-2);text-align:center">¿Quieres adelantar la conversación? Escríbenos por WhatsApp:</p>
       <div class="wa-dos">
         <a class="btn-grande" style="display:block;text-align:center;text-decoration:none"
            href="https://wa.me/${esc(CONFIG.WHATSAPP)}?text=${texto}" target="_blank" rel="noopener">Escribir por WhatsApp · ${esc(CONFIG.WHATSAPP_VISIBLE)}</a>
       </div>`}
       <button class="btn-suave" type="button" id="seguirComprando">Volver a la tienda</button>
     </div>`;
-  abrirHoja(esMist ? 'Caja misteriosa confirmada' : (esCaja ? 'Caja confirmada' : 'Pedido confirmado'), html);
+  abrirHoja(pagoDirecto ? 'Pago pendiente' : (esMist ? 'Caja misteriosa confirmada' : (esCaja ? 'Caja confirmada' : 'Pedido confirmado')), html);
   vigilarPago(numero, pedido.telefono);
 }
 
@@ -3855,11 +3858,26 @@ function vigilarPago(numero, telefono){
       if (d && d.ok && d.pagado){
         caja.innerHTML = '<b>Recibimos tu pago.</b> Ya estamos preparando ' + esc(numero) + '. Te avisamos por WhatsApp cuando salga.';
         caja.classList.remove('oculto');
+        marcarPagado();
         clearInterval(VIGILA_PAGO);
       }
     } catch {}
   };
   VIGILA_PAGO = setInterval(revisar, 20000);
+}
+
+const ICONO_OK = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4F5630" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12.5 9.5 18 20 6.5"/></svg>';
+const ICONO_RELOJ = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4F5630" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><polyline points="12 7.5 12 12 15 14"/></svg>';
+// 05/12/2026 (Anyelo): antes de pagar la pantalla dice «Falta tu pago»; al llegar
+// el SINPE cambia sola a «Pedido confirmado» y se quitan los datos de pago.
+function marcarPagado(){
+  const t = document.getElementById('tituloListo');
+  if (!t || !document.getElementById('introPago')) return;
+  t.textContent = '¡Pedido confirmado!';
+  $('#hojaTitulo').textContent = 'Pedido confirmado';
+  document.getElementById('marcaPago').innerHTML = ICONO_OK;
+  document.getElementById('introPago').remove();
+  document.querySelectorAll('#hojaCuerpo .sinpe-caja, #hojaCuerpo .pasos').forEach(el => el.remove());
 }
 
 // Copiar el número de SINPE con un toque — evita errores de tipeo al pasarlo a mano.
@@ -4066,7 +4084,7 @@ function verEncargos(){
   }).join('');
   const nCarAviso = totalUnidades();
   const html = `
-    <div class="aviso-tipo"><span class="at-icono" aria-hidden="true">⏳</span><div><b>Estos productos NO están disponibles para entrega inmediata.</b> Se piden por encargo y llegan en ${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles. Se piden aparte de tu carrito, no se mezclan.${nCarAviso ? `<br>Tienes <b>${nCarAviso} ${nCarAviso === 1 ? 'producto' : 'productos'} de entrega inmediata</b> en tu carrito.<button type="button" id="verMiCarrito">Ver mi carrito</button>` : ''}</div></div>
+    <div class="aviso-tipo"><b>Por encargo:</b> estos productos se piden aparte de tu carrito y llegan en ${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles.${nCarAviso ? ` Tus ${nCarAviso} ${nCarAviso === 1 ? 'producto' : 'productos'} de entrega inmediata siguen en el carrito.<button type="button" id="verMiCarrito">Ver carrito</button>` : ''}</div>
     ${avisoMayoreoHtml(conPrecio)}
     ${filas}
     ${estimado > 0 ? `<div class="resumen">
