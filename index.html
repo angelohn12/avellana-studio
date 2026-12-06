@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avellana Studio — Maquillaje y skincare en Costa Rica</title>
-<meta name="description" content="Maquillaje y skincare en Costa Rica, originales y sellados. Entrega inmediata de lo que está en stock. Pedidos por WhatsApp 7166-3526, pago por SINPE Móvil. Envíos a todo el país y retiro en Calle Blancos.">
+<meta name="description" content="Maquillaje y skincare en Costa Rica, originales y sellados. Entrega inmediata de lo que está en stock. Haz tu pedido en la página y paga por SINPE Móvil aquí mismo. Envíos a todo el país y retiro en Calle Blancos.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 
@@ -40,7 +40,7 @@
   "url": "https://avellana-studio.pages.dev/",
   "logo": "https://avellana-studio.pages.dev/icon-512.png",
   "image": "https://avellana-studio.pages.dev/icon-512.png",
-  "description": "Tienda en línea de maquillaje y skincare en Costa Rica. Productos originales importados de EE. UU., nuevos y sellados. Entrega inmediata de lo que está en stock y pedidos por encargo. Pedidos por WhatsApp 7166-3526. Pago por SINPE Móvil. Envíos a todo el país y retiro en Calle Blancos.",
+  "description": "Tienda en línea de maquillaje y skincare en Costa Rica. Productos originales importados de EE. UU., nuevos y sellados. Entrega inmediata de lo que está en stock y pedidos por encargo. Pedidos en la página con pago por SINPE Móvil. Soporte por WhatsApp 7166-3526. Envíos a todo el país y retiro en Calle Blancos.",
   "telephone": "+506 7166-3526",
   "areaServed": { "@type": "Country", "name": "Costa Rica" },
   "address": { "@type": "PostalAddress", "addressLocality": "Calle Blancos, Goicoechea", "addressRegion": "San José", "addressCountry": "CR" },
@@ -732,6 +732,9 @@ body.menu-abierto{overflow:hidden}
    con su propio color, no el mismo tono que "Pocas unidades". */
 .e-encargo{color:var(--coral);font-weight:600}
 .e-encargo::before{background:var(--coral)}
+.e-agotado{color:var(--tinta-2);font-weight:600}
+.e-agotado::before{background:var(--tinta-3)}
+.prod.sin-stock .prod-img{opacity:.5}
 /* Todo lo pulsable responde al toque: en celular no hay hover */
 .btn-agregar,.btn-avisar,.btn-grande,.btn-suave,.paso-cant button,.cerrar,.chip{
   transition:filter .16s var(--curva), transform .13s var(--curva),
@@ -1243,9 +1246,9 @@ details[open] summary::after{content:"−"}
 /* ── Botón flotante «Contáctanos» (WhatsApp con Anyelo o Belén) ─────────────── */
 .btn-contacto{
   position:fixed;right:14px;bottom:18px;z-index:var(--z-flotante);
-  display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 18px 0 15px;
+  display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px 0 12px;
   background:var(--cafe);color:#FFF;border-radius:999px;
-  font-size:12.5px;font-weight:600;letter-spacing:.04em;
+  font-size:12px;font-weight:600;letter-spacing:.04em;
   box-shadow:0 8px 22px rgba(30,16,8,.28);
   transition:bottom .22s var(--curva), background .16s var(--curva), transform .13s var(--curva);
 }
@@ -1351,12 +1354,12 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
     <div>
       <p class="hero-eyebrow">Belleza que florece · Costa Rica</p>
       <h1>Maquillaje y skincare, <em>traído para ti</em></h1>
-      <p>Elige lo tuyo, haz tu pedido y confírmalo escribiéndonos por WhatsApp.</p>
+      <p>Elige lo tuyo, haz tu pedido y paga por SINPE Móvil aquí mismo.</p>
       <a class="hero-caja hero-ver" href="#explorar" data-elegir-marca>Ver productos</a>
       <ul class="hero-confianza" aria-label="Por qué comprar en Avellana">
         <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Productos originales y sellados</li>
         <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-8-8 12-3-5-9 1Z"/></svg>Importados de EE. UU. por nosotros</li>
-        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Confirmamos por WhatsApp · pago por SINPE Móvil</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Haz tu pedido y paga por SINPE aquí mismo</li>
       </ul>
       <div class="hero-trust">
         <a href="#infoTienda">¿Cómo funciona?</a>
@@ -1450,12 +1453,12 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
     <h2 id="quienesTitulo">Quiénes somos</h2>
     <p>Somos <b>Anyelo y Belén</b>, estudiantes universitarios y apasionados por los negocios. Creamos Avellana Studio para ofrecer maquillaje de calidad a un precio justo en Costa Rica, con un servicio al cliente cercano y responsable.</p>
     <p>Importamos nuestros productos desde Estados Unidos: todos son nuevos, sellados y originales.</p>
-    <p>Así trabajamos: confirmas tu pedido escribiéndonos por WhatsApp, pagas por SINPE Móvil y te lo enviamos por mensajería a tu casa, a todo el país. También puedes retirarlo en nuestro punto o mandar tu propio repartidor.</p>
+    <p>Así trabajamos: haces tu pedido aquí mismo, pagas por SINPE Móvil y te lo enviamos por mensajería a tu casa, a todo el país. También puedes retirarlo en nuestro punto o mandar tu propio repartidor.</p>
     <p>Si tu producto llega dañado o con defecto de fábrica, escríbenos dentro del día siguiente y lo resolvemos.</p>
     <ul class="q-puntos">
       <li>Pago por SINPE Móvil o efectivo</li>
       <li>Envíos por mensajería a todo el país</li>
-      <li>Atención directa por WhatsApp</li>
+      <li>Soporte directo por WhatsApp</li>
     </ul>
     <a class="btn-suave" id="quienesWhats" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
   </div>
@@ -1470,7 +1473,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
       <div class="detalle">
         <ol>
           <li>Elige tus productos y agrégalos al carrito.</li>
-          <li>Confirma el pedido con tu nombre, WhatsApp y dirección.</li>
+          <li>Confirma el pedido con tu nombre, teléfono y dirección.</li>
           <li>Te mostramos el monto y el número de SINPE Móvil para pagar de una vez. En la descripción del SINPE pones tu número de pedido.</li>
           <li>Apenas llega tu pago, preparamos tu envío y te pasamos el número de guía. Si retiras en nuestro punto, también puedes pagar en efectivo.</li>
           <li>¿Dudas? Escríbenos al <b class="numerosWhats"></b>.</li>
@@ -1628,9 +1631,9 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
   </div>
 </div>
 
-<button class="btn-contacto" id="btnContacto" type="button" data-contacto aria-label="Contáctanos por WhatsApp">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
-  Contáctanos
+<button class="btn-contacto" id="btnContacto" type="button" data-contacto aria-label="Soporte por WhatsApp">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+  Soporte
 </button>
 
 <div class="velo oculto" id="velo" role="dialog" aria-modal="true" aria-labelledby="hojaTitulo">
@@ -1894,6 +1897,8 @@ function masPorEncargoHtml(p, enCarrito){
 function estadoStock(p){
   const esEncargo = p.modalidad === 'encargo';
   const s = Number(p.stock) || 0;
+  // 06/12/2026: lo que era de stock y se vendió se ve como «Agotado» (sigue pudiéndose pedir por encargo)
+  if (!esEncargo && s <= 0) return { clase:'e-agotado', texto:'Agotado', hay:false };
   if (esEncargo || s <= 0) return { clase:'e-encargo', texto:'Por encargo · ' + CONFIG.ENCARGO_DIAS_MIN + '-' + CONFIG.ENCARGO_DIAS_MAX + ' días', hay:false };
   // Escasez honesta: el número real de unidades libres (el servidor ya descontó lo apartado)
   if (s <= CONFIG.POCAS_UNIDADES) return { clase:'e-pocas', texto: s === 1 ? 'Última unidad' : 'Quedan ' + s, hay:true };
@@ -1930,7 +1935,7 @@ const CATALOGO_CACHE_KEY = 'avellanaCatalogoCache';
 // 5 min en vez de 1 — el catálogo no cambia tan seguido, y así la tienda
 // no depende de que el backend (Apps Script, a veces lento) responda rápido
 // en cada visita dentro de esa ventana.
-const CATALOGO_CACHE_MS = 30 * 1000;   // 05/11/2026: antes 5 min; el stock tiene que estar al día
+const CATALOGO_CACHE_MS = 10 * 1000;   // 05/11/2026: antes 5 min; el stock tiene que estar al día
 let CATALOGO_VIEJO = false;            // true si solo se pudo mostrar una copia vieja/de respaldo
 let ULTIMA_CARGA_CATALOGO = 0;         // cuándo se cargó por última vez un catálogo fresco
 
@@ -2078,7 +2083,7 @@ async function cargarCatalogo(){
     if (!CATALOGO_VIEJO) ULTIMA_CARGA_CATALOGO = Date.now();
     else {
       const banda = $('#bandaDemo');
-      banda.textContent = 'Estamos actualizando la disponibilidad… un momento. Lo que ves puede no estar al día; se confirma por WhatsApp.';
+      banda.textContent = 'Estamos actualizando la disponibilidad… un momento. Lo que ves puede no estar al día; se revisa al confirmar tu pedido.';
       banda.classList.remove('oculto');
       let intentos = 0;
       const esperas = [2500, 3000, 4000, 5000, 8000];   // rápido al principio, luego cada 15 s
@@ -2121,8 +2126,14 @@ async function actualizarProductosEnVivo(){
 // Al volver a la pestaña después de un rato, se lee de nuevo para que el stock no quede viejo
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || MODO_DEMO || !ULTIMA_CARGA_CATALOGO) return;
-  if (Date.now() - ULTIMA_CARGA_CATALOGO > 90 * 1000) actualizarProductosEnVivo();
+  if (Date.now() - ULTIMA_CARGA_CATALOGO > 15 * 1000) actualizarProductosEnVivo();
 });
+// 06/12/2026 (Anyelo): si algo se vende mientras la clienta mira la tienda, que lo vea
+// agotado en segundos: con la pestaña a la vista se relee el stock cada 20 s.
+setInterval(() => {
+  if (document.visibilityState !== 'visible' || MODO_DEMO || !ULTIMA_CARGA_CATALOGO) return;
+  if (Date.now() - ULTIMA_CARGA_CATALOGO > 18 * 1000) actualizarProductosEnVivo();
+}, 20000);
 
 /* ── tipos de producto ───────────────────
    La hoja solo trae "Maquillaje" o "Cuidado personal"; para poder elegir "labios", "rostro"…
@@ -2388,9 +2399,7 @@ function pintarFiltros(){
     `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c === CATEGORIA}">${esc(c)}</button>`
   ).join('');
 
-  const marcas = [...new Set(PRODUCTOS.map(p => p.marca).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
-  $('#filtroMarca').innerHTML = `<option value="Todas">Todas las marcas</option>` +
-    marcas.map(m => `<option value="${esc(m)}"${m === MARCA ? ' selected' : ''}>${esc(m)}</option>`).join('');
+  pintarMarcas();
 
   $('#filtroPrecio').innerHTML = RANGOS_PRECIO.map(r =>
     `<option value="${r.id}"${r.id === PRECIO ? ' selected' : ''}>${esc(r.label)}</option>`
@@ -2406,7 +2415,20 @@ function pintarFiltros(){
 
 // Refleja en pantalla si hay algún filtro puesto: resalta los selects que no
 // están en su valor por defecto y muestra/oculta el botón de "Limpiar".
+// 06/12/2026: en «Entrega inmediata» solo salen las marcas con algo disponible (antes salían
+// todas y al elegir una sin stock no aparecía nada).
+function pintarMarcas(){
+  const base = ENTREGA_YA ? PRODUCTOS.filter(p => estadoStock(p).hay) : PRODUCTOS;
+  const marcas = [...new Set(base.map(p => p.marca).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+  if (MARCA !== 'Todas' && !marcas.includes(MARCA)) marcas.unshift(MARCA);
+  const sel = $('#filtroMarca');
+  if (!sel) return;
+  sel.innerHTML = `<option value="Todas">Todas las marcas</option>` +
+    marcas.map(m => `<option value="${esc(m)}"${m === MARCA ? ' selected' : ''}>${esc(m)}</option>`).join('');
+}
+
 function actualizarFiltrosActivos(){
+  pintarMarcas();
   $$('#atajosPrecio .atajo-precio').forEach(b => b.setAttribute('aria-pressed', b.dataset.precio === PRECIO));
   $('#filtroMarca').classList.toggle('activo', MARCA !== 'Todas');
   $('#filtroPrecio').classList.toggle('activo', PRECIO !== 'todos');
@@ -2429,7 +2451,7 @@ function productosVisibles(){
   return PRODUCTOS.filter(p => {
     if (CATEGORIA !== 'Todo' && p.categoria !== CATEGORIA) return false;
     if (MARCA !== 'Todas' && (p.marca || '') !== MARCA) return false;
-    if (ENTREGA_YA && !estadoStock(p).hay) return false;
+    if (ENTREGA_YA && p.modalidad === 'encargo') return false;
     if (rango) {
       const precio = precioFinal(p);
       if (rango.min != null && precio < rango.min) return false;
@@ -2586,7 +2608,7 @@ function pintarGrilla(reanimar = false){
       : (p.tono ? `<div class="prod-tono">Tono ${esc(p.tono)}</div>` : '');
 
     const porVer = APARECER && !VISTOS.has(String(p.id));
-    return `<article class="prod ${est.hay ? '' : 'agotado'}${porVer ? ' por-ver' : (reanimar ? ' entrando' : '')}" data-pid="${esc(p.id)}" style="--i:${i}">
+    return `<article class="prod ${est.hay ? '' : 'agotado'}${est.clase === 'e-agotado' ? ' sin-stock' : ''}${porVer ? ' por-ver' : (reanimar ? ' entrando' : '')}" data-pid="${esc(p.id)}" style="--i:${i}">
       <div class="prod-img" data-ver="${esc(p.id)}" role="button" tabindex="0" aria-label="Ver detalle de ${esc(p.nombre)}">${tarjetaFoto(p)}</div>
       <div class="prod-cuerpo">
         ${p.marca ? `<div class="prod-marca">${esc(p.marca)}</div>` : ''}
@@ -2966,15 +2988,22 @@ function cerrarHoja(porAtras){
 
 /* ── Contáctanos: hoja con los dos WhatsApp (Anyelo y Belén) y botón flotante ──
    El botón flotante se acomoda arriba de la barra del carrito cuando esta aparece. */
+// 06/12/2026 (Anyelo): el WhatsApp es SOPORTE (algo falló, ya pagué, cómo va mi pedido);
+// el pedido y el pago se hacen en la página. Cada opción abre WhatsApp con el mensaje escrito.
 function abrirContacto(){
-  const msj = encodeURIComponent('¡Hola! Quisiera más información sobre Avellana Studio.');
-  const fila = (nombre, visible, wa) =>
-    `<a class="contacto-opcion" href="https://wa.me/${esc(wa)}?text=${msj}" target="_blank" rel="noopener">
-       <span>${esc(nombre)}<small>Escríbenos por WhatsApp</small></span>
-       <span class="contacto-num">${esc(visible)}</span></a>`;
-  abrirHoja('Contáctanos', `
-    <p style="margin:0 0 4px;color:var(--tinta-2);font-size:14px">Escríbenos por WhatsApp para dudas, tonos, disponibilidad o pedidos. Respondemos de ${esc(CONFIG.HORA_ATENCION)}.</p>
-    ${fila('Avellana Studio', CONFIG.WHATSAPP_VISIBLE, CONFIG.WHATSAPP)}`);
+  const opciones = [
+    ['Hice un pedido y algo no funcionó', 'Hola, hice un pedido en la página y algo no funcionó. Mi número de pedido es: '],
+    ['Ya pagué mi pedido', 'Hola, ya pagué mi pedido por SINPE. Mi número de pedido es: '],
+    ['Quiero saber cómo va mi pedido', 'Hola, quisiera saber cómo va mi pedido. Mi número de pedido es: '],
+    ['Otra duda', 'Hola, tengo una duda: ']
+  ];
+  const fila = ([titulo, texto]) =>
+    `<a class="contacto-opcion" href="${esc(enlaceWhatsApp(texto))}" target="_blank" rel="noopener">
+       <span>${esc(titulo)}<small>Escribir por WhatsApp</small></span>
+       <span class="contacto-num" aria-hidden="true">›</span></a>`;
+  abrirHoja('Soporte', `
+    <p style="margin:0 0 4px;color:var(--tinta-2);font-size:14px">¿Necesitas ayuda con tu pedido? Escríbenos por WhatsApp al <b>${esc(CONFIG.WHATSAPP_VISIBLE)}</b>. Respondemos de ${esc(CONFIG.HORA_ATENCION)}.</p>
+    ${opciones.map(fila).join('')}`);
 }
 // Enlace de WhatsApp con el mensaje ya escrito (carrito, producto o encargos)
 function enlaceWhatsApp(texto){ return 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(texto); }

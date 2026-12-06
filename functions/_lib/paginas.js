@@ -68,7 +68,7 @@ export function datosTienda(origin) {
     url: origin + '/',
     logo: origin + '/icon-512.png',
     image: origin + '/icon-512.png',
-    description: 'Tienda en línea de maquillaje y skincare en Costa Rica. Productos originales importados de EE. UU., nuevos y sellados. Entrega inmediata de lo que está en stock y pedidos por encargo. Pedidos por WhatsApp ' + TIENDA.whatsappVisible + '. Pago por SINPE Móvil. Envíos a todo el país.',
+    description: 'Tienda en línea de maquillaje y skincare en Costa Rica. Productos originales importados de EE. UU., nuevos y sellados. Entrega inmediata de lo que está en stock y pedidos por encargo. Pedidos en la página con pago por SINPE Móvil. Soporte por WhatsApp ' + TIENDA.whatsappVisible + '. Envíos a todo el país.',
     telephone: TIENDA.telefono,
     areaServed: { '@type': 'Country', name: 'Costa Rica' },
     address: { '@type': 'PostalAddress', addressLocality: 'Calle Blancos, Goicoechea', addressRegion: 'San José', addressCountry: 'CR' },
@@ -92,9 +92,9 @@ export function preguntasFrecuentes() {
   const T = TIENDA;
   return [
     ['¿Dónde puedo comprar maquillaje en línea en Costa Rica?',
-      `En Avellana Studio (avellana-studio.pages.dev), una tienda en línea de maquillaje y skincare con base en ${T.zona}. Haces tu pedido en la página o directamente por WhatsApp al ${T.whatsappVisible}.`],
+      `En Avellana Studio (avellana-studio.pages.dev), una tienda en línea de maquillaje y skincare con base en ${T.zona}. Haces tu pedido en la página y lo pagas por SINPE Móvil ahí mismo. Si necesitas ayuda, escríbenos por WhatsApp al ${T.whatsappVisible}.`],
     ['¿Cuál es el WhatsApp de Avellana Studio?',
-      `El WhatsApp de Avellana Studio es ${T.whatsappVisible} (+506). Por ahí se confirman pedidos, precios, tonos y entregas.`],
+      `El WhatsApp de Avellana Studio es ${T.whatsappVisible} (+506). Es el canal de soporte: dudas de tonos, el estado de tu pedido o si algo no funcionó al pagar.`],
     ['¿Los productos son originales?',
       'Sí. Todo es original, importado de Estados Unidos, nuevo y sellado.'],
     ['¿Tienen entrega inmediata?',
@@ -184,8 +184,8 @@ footer a{color:var(--tinta-2)}
 <main>
 ${cuerpo}
 <div class="cta">
-  <p><b>¿Tienes dudas o quieres pedir?</b> Escríbenos al WhatsApp <b>${esc(TIENDA.whatsappVisible)}</b>. Te confirmamos precio, tono y entrega.</p>
-  <a class="btn" href="${esc(linkWhats(textoWhats))}" rel="noopener">Escribir por WhatsApp</a><a class="btn sec" href="/">Ver la tienda</a>
+  <p><b>¿Quieres pedir?</b> Haz tu pedido en la tienda y paga por SINPE Móvil ahí mismo. ¿Dudas? Escríbenos al WhatsApp <b>${esc(TIENDA.whatsappVisible)}</b>.</p>
+  <a class="btn" href="/">Ver la tienda</a><a class="btn sec" href="${esc(linkWhats(textoWhats))}" rel="noopener">Escribir por WhatsApp</a>
 </div>
 </main>
 <footer>Avellana Studio · Maquillaje y skincare en Costa Rica · WhatsApp ${esc(TIENDA.whatsappVisible)} · ${esc(TIENDA.zona)} · <a href="/marcas">Marcas</a> · <a href="/preguntas">Preguntas frecuentes</a> · <a href="/politicas.html">Políticas</a></footer>

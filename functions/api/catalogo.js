@@ -32,11 +32,11 @@
 // Mismo patrón que /api/proxy de belleza-panel — no reinventar si se toca.
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxQVdDsH_Qgg9MnRgb0rDyzYPkvRESEi2FGD-ENHeT9L7CMbZl_xTaVxDs0wfNe3tflMg/exec';
-const FRESCURA_MS = 30 * 1000;              // hasta acá la copia es "fresca": se entrega tal cual
+const FRESCURA_MS = 8 * 1000;               // hasta acá la copia es "fresca": se entrega tal cual
 const TOPE_RENOVAR_DETRAS_MS = 90 * 1000; // entre 1 y 3 min: se entrega ya y se renueva por detrás
 const ESPERA_MAX_MS = 12000;                // copia más vieja (o sin copia): se espera a Apps Script (tarda 4-6 s)
 const VIDA_EN_BORDE_S = 24 * 60 * 60;       // cuánto Cloudflare conserva la copia (solo como plan B)
-const NAVEGADOR_S = 30;                     // cuánto la reutiliza el navegador de la clienta
+const NAVEGADOR_S = 5;                      // cuánto la reutiliza el navegador de la clienta
 
 // Indicador de diagnóstico (x-kv): dice si la función ve el KV y si el último guardado falló.
 let KV_ULTIMO = 'sin-intentos';
@@ -98,7 +98,7 @@ async function atender(context) {
   if (cachedResp && edad < TOPE_RENOVAR_DETRAS_MS) {
     if (!(await cache.match(marcaKey))) {
       context.waitUntil((async () => {
-        await cache.put(marcaKey, new Response('1', { headers: { 'cache-control': 'public, max-age=25' } }));
+        await cache.put(marcaKey, new Response('1', { headers: { 'cache-control': 'public, max-age=8' } }));
         try { await renovar(cache, cacheKey, context.env); } catch (err) { /* la copia sigue sirviendo unos minutos */ }
       })());
     }
@@ -112,7 +112,7 @@ async function atender(context) {
   const yaRenovando = !!(await cache.match(marcaKey));
   if (!yaRenovando) {
     context.waitUntil((async () => {
-      await cache.put(marcaKey, new Response('1', { headers: { 'cache-control': 'public, max-age=25' } }));
+      await cache.put(marcaKey, new Response('1', { headers: { 'cache-control': 'public, max-age=8' } }));
       try { await renovar(cache, cacheKey, context.env); } catch (err) { /* se reintenta en la próxima visita */ }
     })());
   }
