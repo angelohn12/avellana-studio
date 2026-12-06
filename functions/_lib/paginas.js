@@ -98,7 +98,7 @@ export function preguntasFrecuentes() {
     ['¿Los productos son originales?',
       'Sí. Todo es original, importado de Estados Unidos, nuevo y sellado.'],
     ['¿Tienen entrega inmediata?',
-      `Sí, en los productos que están en stock: en la tienda aparecen como «Entrega inmediata». Puedes retirarlos gratis en ${T.zona}, o te los enviamos por Correos de Costa Rica (${T.diasCorreos}) o por mensajería Uber Flash.`],
+      `Sí, en los productos que están en stock: en la tienda aparecen como «Entrega inmediata». Te los enviamos a domicilio por mensajería a todo el país (${T.diasCorreos}), con pago anticipado o contra entrega. También puedes retirarlos gratis en ${T.zona}.`],
     ['¿Qué pasa si el producto que quiero no está en stock?',
       `Lo traemos por encargo. Tarda de ${T.diasEncargo} en llegar. Se paga el 70 % al confirmar y el 30 % cuando el producto ya está en Costa Rica, antes de la entrega. El precio y el plazo se confirman por WhatsApp antes de pagar.`],
     ['¿Cuánto cuesta el envío?',
