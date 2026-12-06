@@ -3599,7 +3599,9 @@ async function enviarAlServidor(cuerpo, alReintentar){
       const texto = await r.text();
       let d;
       try { d = JSON.parse(texto); } catch { throw new Error('respuesta no válida del servidor'); }
-      if (d && d.ok) return d;
+      // _intento: si el servidor dice «repetido» en un reintento automático, es
+      // porque el primer envío sí entró aunque el navegador no recibió la respuesta.
+      if (d && d.ok) { d._intento = intento; return d; }
       const e = new Error((d && d.error) || 'no se pudo guardar');
       e.delServidor = true;
       if (d && Array.isArray(d.agotados)) e.agotados = d.agotados;
@@ -3660,7 +3662,9 @@ async function enviarPedido(ev){
       const d = await enviarAlServidor({ accion:'crear_pedido', pedido },
         () => { btn.textContent = 'Seguimos intentando, no cierres esta página…'; });
       numero = d.numero || null;
-      pedido.repetido = !!d.repetido;
+      // Solo se avisa «ya había entrado» si la clienta tocó Confirmar de nuevo;
+      // si fue un reintento automático, para ella es su primer pedido.
+      pedido.repetido = !!d.repetido && d._intento === 1;
       // Lo que cuenta es lo que dice el servidor: cuántas piezas quedaron por encargo
       if (pedido.caja) { pedido.porEncargo = Number(d.porEncargo) || 0; pedido.alLlegar = Number(d.alLlegar) || 0; }
       if (pedido.misteriosa) { pedido.piezas = Number(d.piezas) || 0; pedido.inmediata = !!d.inmediata; }
@@ -3690,7 +3694,12 @@ async function enviarPedido(ev){
   }
 
   // Pedido registrado (el pago se coordina después por SINPE)
-  if (!MODO_DEMO && !pedido.repetido) px('Purchase', { value:Number(pedido.total)||0, currency:'CRC' });
+  // Purchase una sola vez por pedido en este navegador (aunque haya reintentos).
+  if (!MODO_DEMO && numero) {
+    let yaContado = false;
+    try { yaContado = sessionStorage.getItem('avl_px_' + numero) === '1'; sessionStorage.setItem('avl_px_' + numero, '1'); } catch {}
+    if (!yaContado && !pedido.repetido) px('Purchase', { value:Number(pedido.total)||0, currency:'CRC' });
+  }
   if (!numero) numero = 'AV-' + String(Date.now()).slice(-4);
   // En modo demo no hay servidor real que devuelva el SINPE — se rellena
   // acá solo para que la vista previa se vea completa, nunca en producción.
