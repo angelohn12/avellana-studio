@@ -1086,6 +1086,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 .resumen{border-top:1px dashed var(--linea);margin-top:18px;padding-top:14px}
 .r-fila{display:flex;justify-content:space-between;font-size:13.5px;color:var(--tinta-2);margin-bottom:6px;font-variant-numeric:tabular-nums;gap:12px}
 .r-fila.grande{font-size:16px;font-weight:500;color:var(--tinta);margin-top:12px;padding-top:13px;border-top:1px solid var(--linea);letter-spacing:-.01em}
+.r-nota{font-size:12px;color:var(--tinta-3);margin:-2px 0 4px;line-height:1.4}
 
 .aviso{
   background:var(--hueso);border-left:2px solid var(--coral);
@@ -2821,9 +2822,23 @@ function volarAlCarrito(vuelo){
 
 function agregar(id, n = 1){
   if (n > 0 && CATALOGO_VIEJO && !MODO_DEMO){
-    // Copia vieja en pantalla: se verifica el stock real antes de dejar agregar
-    brindis('Confirmando disponibilidad…', 2500);
-    actualizarProductosEnVivo().then(ok => { if (ok) agregar(id, n); else brindis('Todavía confirmando la disponibilidad. Probá en unos segundos.', 3500); });
+    // Copia vieja en pantalla: se verifica el stock real antes de dejar agregar.
+    // 06/12/2026: antes, si la primera verificación no alcanzaba, el toque se perdía
+    // y la clienta tenía que volver a tocar. Ahora se reintenta solo (hasta ~12 s)
+    // y el producto se agrega apenas se confirma el stock.
+    if (agregar._esperando) { agregar._esperando.push([id, n]); return; }
+    agregar._esperando = [[id, n]];
+    brindis('Confirmando disponibilidad…', 4000);
+    (async () => {
+      let ok = false;
+      for (let intento = 0; intento < 5 && !ok; intento++){
+        if (intento) await new Promise(r => setTimeout(r, 2500));
+        ok = !CATALOGO_VIEJO || await actualizarProductosEnVivo();
+      }
+      const pendientes = agregar._esperando; agregar._esperando = null;
+      if (ok) pendientes.forEach(([pid, cant]) => agregar(pid, cant));
+      else brindis('Todavía confirmando la disponibilidad. Probá en unos segundos.', 3500);
+    })();
     return;
   }
   const p = productoPorId(id);
@@ -3206,22 +3221,31 @@ const etiquetaResumen = () => enModoCaja() ? 'Caja' : (enModoMist() ? 'Caja mist
 const sinMayoreoNiCajas = () => !enModoCaja() && !enModoMist() && !hayMayoreoEnCarrito();
 const envioGratisAplica = () => CONFIG.ENVIO_GRATIS_ACTIVO && sinMayoreoNiCajas() && subtotalPedido() >= CONFIG.ENVIO_GRATIS_DESDE;
 
-// La fila "Envío" del carrito: cuánto falta para que sea gratis, o que ya lo es
+// La fila "Envío" del carrito. 06/12/2026: antes decía «Se calcula en el
+// siguiente paso» y 8 de 8 carritos del anuncio se fueron sin tocar Continuar.
+// Ahora se ve el precio del envío y el total desde el carrito (el costo que
+// aparece tarde es la causa n.º 1 de carritos abandonados, estudio de Baymard).
+// Mismos montos que envioActual() del siguiente paso: GAM como referencia,
+// fuera del GAM y retiro gratis en la nota de abajo.
 function filaEnvioCarrito(){
   const sub = subtotal();
-  if (hayMayoreoEnCarrito() || !CONFIG.ENVIO_GRATIS_ACTIVO){
-    return `<div class="r-fila"><span>Envío</span><span>Se calcula en el siguiente paso</span></div>`;
-  }
+  const gratis = envioGratisAplica();
+  const envio = gratis ? 0 : CONFIG.ENVIO_GAM;
+  const nota = gratis
+    ? 'A todo el país'
+    : `Dentro del GAM · fuera del GAM ${colones(CONFIG.ENVIO_FUERA)} · retiro en nuestro punto gratis`;
+  let filas = `<div class="r-fila"><span>Envío a domicilio</span>${gratis ? '<span class="envio-gratis">Gratis</span>' : `<span>${colones(envio)}</span>`}</div>
+    <div class="r-nota">${nota}</div>
+    <div class="r-fila grande"><span>Total con envío</span><span>${colones(sub + envio)}</span></div>`;
+  if (!CONFIG.ENVIO_GRATIS_ACTIVO || hayMayoreoEnCarrito()) return filas;
   const pct = Math.max(0, Math.min(100, Math.round(sub / CONFIG.ENVIO_GRATIS_DESDE * 100)));
-  if (sub >= CONFIG.ENVIO_GRATIS_DESDE){
-    return `<div class="r-fila"><span>Envío a domicilio</span><span class="envio-gratis">Gratis</span></div>
-      <div class="meta-envio lista">
+  if (gratis){
+    return filas + `<div class="meta-envio lista">
         <div class="meta-envio-txt">Tu envío a domicilio es gratis</div>
         <div class="meta-envio-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Envío gratis alcanzado"><span style="width:100%"></span></div>
       </div>`;
   }
-  return `<div class="r-fila"><span>Envío</span><span>Se calcula en el siguiente paso</span></div>
-    <div class="meta-envio">
+  return filas + `<div class="meta-envio">
       <div class="meta-envio-txt">Te faltan <b>${colones(CONFIG.ENVIO_GRATIS_DESDE - sub)}</b> para el envío gratis a domicilio</div>
       <div class="meta-envio-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Avance hacia el envío gratis"><span style="width:${pct}%"></span></div>
     </div>`;
