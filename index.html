@@ -2837,6 +2837,8 @@ function agregar(id, n = 1){
       }
       const pendientes = agregar._esperando; agregar._esperando = null;
       if (ok) pendientes.forEach(([pid, cant]) => agregar(pid, cant));
+      // Si abrió el carrito mientras se confirmaba, se repinta con lo recién agregado
+      if (ok && !$('#velo').classList.contains('oculto') && $('#hojaTitulo').textContent === 'Tu carrito') verCarrito();
       else brindis('Todavía confirmando la disponibilidad. Probá en unos segundos.', 3500);
     })();
     return;
@@ -3149,6 +3151,10 @@ async function revisarStockCarrito(){
 function verCarrito(){
   const lineas = lineasCarrito();
   if (!lineas.length){
+    if (agregar._esperando && agregar._esperando.length){
+      abrirHoja('Tu carrito', `<div class="vacio"><strong>Confirmando disponibilidad…</strong>Tu producto entra al carrito en unos segundos.</div>`);
+      return;
+    }
     abrirHoja('Tu carrito', `<div class="vacio"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para hacer tu pedido.</div>`);
     return;
   }
