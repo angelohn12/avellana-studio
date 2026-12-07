@@ -24,6 +24,10 @@
      búsqueda (necesita un archivo real con su propia URL). Por eso ahora son
      archivos PNG de verdad, generados a partir del mismo dibujo. -->
 <link rel="preload" as="image" href="/portada.webp" fetchpriority="high">
+<!-- 06/12/2026 velocidad en celular: el catalogo se empieza a bajar mientras
+     llega el resto de la pagina, y la conexion con las fotos de Google se abre de una vez. -->
+<link rel="preload" href="/api/catalogo" as="fetch" crossorigin>
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -2515,10 +2519,11 @@ function fotoAncho(url, ancho){
   return String(url).replace(/=w\d+(-rw)?$/, '=w' + ancho + '-rw');
 }
 
-function tarjetaFoto(p, ancho = 400){
+// arriba=true: tarjeta de la primera pantalla; su foto se pide ya y con prioridad.
+function tarjetaFoto(p, ancho = 400, arriba = false){
   if (p.foto){
     const alt = [p.marca, p.nombre, p.tono && ('tono ' + p.tono)].filter(Boolean).join(' — ');
-    return `<img src="${esc(fotoAncho(p.foto, ancho))}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+    return `<img src="${esc(fotoAncho(p.foto, ancho))}" alt="${esc(alt)}" ${arriba ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
   }
   return `<div class="sin-foto" role="img" aria-label="${esc(p.nombre)} — foto pendiente">
     ${MARCA_SIN_FOTO}<span>${esc(p.marca || 'Avellana')}</span></div>`;
@@ -2609,7 +2614,7 @@ function pintarGrilla(reanimar = false){
 
     const porVer = APARECER && !VISTOS.has(String(p.id));
     return `<article class="prod ${est.hay ? '' : 'agotado'}${est.clase === 'e-agotado' ? ' sin-stock' : ''}${porVer ? ' por-ver' : (reanimar ? ' entrando' : '')}" data-pid="${esc(p.id)}" style="--i:${i}">
-      <div class="prod-img" data-ver="${esc(p.id)}" role="button" tabindex="0" aria-label="Ver detalle de ${esc(p.nombre)}">${tarjetaFoto(p)}</div>
+      <div class="prod-img" data-ver="${esc(p.id)}" role="button" tabindex="0" aria-label="Ver detalle de ${esc(p.nombre)}">${tarjetaFoto(p, 400, i < 2)}</div>
       <div class="prod-cuerpo">
         ${p.marca ? `<div class="prod-marca">${esc(p.marca)}</div>` : ''}
         <div class="prod-nombre" data-ver="${esc(p.id)}" role="button" tabindex="0">${esc(p.nombre)}</div>
