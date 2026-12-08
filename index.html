@@ -778,6 +778,7 @@ body.menu-abierto{overflow:hidden}
 }
 .sep-encargo{grid-column:1/-1;border-top:1px solid var(--linea);padding:22px 4px 0;font-size:13px;color:var(--tinta-2);line-height:1.5}
 .sep-encargo strong{display:block;font-size:16px;color:var(--tinta);font-weight:500;letter-spacing:-.015em;margin-bottom:4px}
+.sep-ya{border-top:0;padding-top:0}
 .pie-encargo{grid-column:1/-1;text-align:center;padding:10px 16px 0;font-size:13.5px;color:var(--tinta-2);line-height:1.55}
 .pie-encargo .btn-grande{display:block;max-width:340px;margin:14px auto 0}
 .vacio strong{display:block;font-size:16px;color:var(--tinta);margin-bottom:8px;font-weight:500;letter-spacing:-.015em}
@@ -1399,11 +1400,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
     <input type="search" id="buscar" placeholder="Buscar un producto o marca…" aria-label="Buscar productos">
   </div>
 
-  <button class="btn-entrega-ya oculto" id="btnEntregaYa" type="button" aria-pressed="false" data-entrega-ya>
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
-    <span class="ey-txt"><span class="ey-t1">Entrega inmediata</span><span class="ey-t2">Lo que tenemos en inventario</span></span>
-    <span class="ey-n" id="nEntregaYa"></span>
-  </button>
+  <!-- 07/12/2026: se quitó el botón «Entrega inmediata» (parecía texto). Ahora es un título dentro de la grilla. -->
 
   <div class="atajos-precio" id="atajosPrecio" role="group" aria-label="Atajos por precio"></div>
 
@@ -2592,8 +2589,11 @@ function pintarGrilla(reanimar = false){
   // Donde empieza lo que no hay en inventario (todo lo de entrega inmediata va primero)
   const corteEncargo = ENTREGA_YA ? -1 : todos.findIndex(gr => !gr.variantes.some(v => estadoStock(v).hay));
   g.innerHTML = grupos.map((grupo, i) => {
-    const sep = (i === corteEncargo && i > 0)
-      ? `<div class="sep-encargo"><strong>Por encargo</strong>Estos productos los traemos para usted: llegan en ${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles.</div>`
+    const titYa = (i === 0 && grupo.variantes.some(v => estadoStock(v).hay))
+      ? `<div class="sep-encargo sep-ya"><strong>Entrega inmediata</strong>Los tenemos en mano, listos para enviar.</div>`
+      : '';
+    const sep = titYa || (i === corteEncargo && i > 0)
+      ? (titYa || `<div class="sep-encargo"><strong>Por encargo</strong>Estos productos los traemos para usted: llegan en ${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles.</div>`)
       : '';
     const p = varianteActiva(grupo); // la variante (tono) que se muestra ahora mismo
     const est  = estadoStock(p);
