@@ -86,8 +86,8 @@ const CONFIG = {
 
   RETIRO: 'San José, Goicoechea, Calle Blancos, Barrio Montelimar, avenida 43, frente a la Escuela de Natación Montelimar',
 
-  ENVIO_GAM: 3390,                  // Envío por paquetería (Correos vía Boxful) dentro del GAM (05/12/2026)
-  ENVIO_FUERA: 3650,                // Envío fuera del GAM (Moving, recogida en casa) (05/12/2026)
+  ENVIO_GAM: 3500,                  // Envío por Correos de Costa Rica, parejo a todo el país (07/12/2026)
+  ENVIO_FUERA: 3500,                // Igual que dentro del GAM (07/12/2026)
   ENVIO_CONTRA_GAM: 3250,           // Contra entrega dentro del GAM (Moving)
   ENVIO_CONTRA_FUERA: 3650,         // Contra entrega fuera del GAM (Moving)
   RECARGO_CONTRA: 0.03,             // Recargo de contra entrega: 3 % sobre producto + envío
@@ -1498,7 +1498,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
       <summary>Envíos y entregas</summary>
       <div class="detalle">
         <p><b>Retiro en nuestro punto — gratis.</b> <span id="pieRetiro"></span> Coordinamos día y hora por WhatsApp.</p>
-        <p><b>Envío por Correos de Costa Rica.</b> Dentro del GAM ₡3.390 y fuera del GAM ₡3.650. Lo llevamos a Correos y te pasamos el número de guía apenas lo despachamos.</p>
+        <p><b>Envío por Correos de Costa Rica.</b> ₡3.500 a cualquier parte del país. Lo llevamos a Correos y te pasamos el número de guía apenas lo despachamos.</p>
         
         <p><b>Tu propio repartidor.</b> Si lo necesitas más rápido, pides tu mensajero o app de entrega y lo pagas directamente. Por WhatsApp coordinamos la hora y el punto de recogida.</p>
         <p>El envío se despacha una vez confirmado el pago.</p>
@@ -3200,7 +3200,7 @@ function filaEnvioCarrito(){
   const envio = gratis ? 0 : CONFIG.ENVIO_GAM;
   const nota = gratis
     ? 'A todo el país'
-    : `Dentro del GAM · fuera del GAM ${colones(CONFIG.ENVIO_FUERA)} · retiro en nuestro punto gratis`;
+    : (CONFIG.ENVIO_FUERA === CONFIG.ENVIO_GAM ? 'A todo el país · retiro en nuestro punto gratis' : `Dentro del GAM · fuera del GAM ${colones(CONFIG.ENVIO_FUERA)} · retiro en nuestro punto gratis`);
   let filas = `<div class="r-fila"><span>Envío a domicilio</span>${gratis ? '<span class="envio-gratis">Gratis</span>' : `<span>${colones(envio)}</span>`}</div>
     <div class="r-nota">${nota}</div>
     <div class="r-fila grande"><span>Total con envío</span><span>${colones(sub + envio)}</span></div>`;
