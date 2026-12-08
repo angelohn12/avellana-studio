@@ -166,23 +166,29 @@ async function renovar(cache, cacheKey, env) {
   return text;
 }
 
-// Cloudflare KV (opcional): copia compartida por TODOS los centros de datos. El plan gratis
-// permite 1.000 escrituras al día, así que solo se escribe si la copia de KV tiene más de 4 min.
+// Cloudflare KV (opcional): copia compartida por TODOS los centros de datos.
+// 08/12/2026: Cloudflare avisó «50 % del límite diario de KV». El plan gratis permite 1.000
+// escrituras al día y antes se escribían 2 llaves cada 2 min (hasta 1.440/día con visitas
+// constantes + el monitor de GitHub cada 15 min). Ahora: UNA sola llave con la hora guardada
+// como metadato, y solo si la copia de KV tiene más de 10 min → máximo 144 escrituras/día.
+// No afecta el stock que ve la clienta: la frescura se sigue midiendo con la hora real de la
+// copia, y una copia vieja se entrega marcada y se renueva desde Apps Script.
+const KV_CADA_MS = 10 * 60 * 1000;
 async function leerKV(env) {
   try {
-    const t = Number(await env.CATALOGO.get('catalogo_t')) || 0;
-    if (!t) return null;
-    const text = await env.CATALOGO.get('catalogo');
-    return text ? { text, t } : null;
+    const r = await env.CATALOGO.getWithMetadata('catalogo');
+    const t = Number(r && r.metadata && r.metadata.t) || 0;
+    return r && r.value && t ? { text: r.value, t } : null;
   } catch (err) { return null; }
 }
 async function guardarKV(env, text) {
   try {
     if (!env || !env.CATALOGO) return;
-    const t = Number(await env.CATALOGO.get('catalogo_t')) || 0;
-    if (Date.now() - t < 2 * 60 * 1000) { KV_ULTIMO = 'reciente'; return; }
-    await env.CATALOGO.put('catalogo', text, { expirationTtl: 7 * 24 * 3600 });
-    await env.CATALOGO.put('catalogo_t', String(Date.now()), { expirationTtl: 7 * 24 * 3600 });
+    const r = await env.CATALOGO.getWithMetadata('catalogo', { type: 'stream' });
+    if (r && r.value) { try { await r.value.cancel(); } catch (e) {} } // solo interesa la hora, no el contenido
+    const t = Number(r && r.metadata && r.metadata.t) || 0;
+    if (Date.now() - t < KV_CADA_MS) { KV_ULTIMO = 'reciente'; return; }
+    await env.CATALOGO.put('catalogo', text, { expirationTtl: 7 * 24 * 3600, metadata: { t: Date.now() } });
     KV_ULTIMO = 'guardado';
   } catch (err) { KV_ULTIMO = 'error: ' + String(err && err.message || err).slice(0, 80); /* KV es un extra: si falla, la tienda sigue igual */ }
 }
