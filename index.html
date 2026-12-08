@@ -1438,8 +1438,6 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
     </button>
     <div class="menu-sub" id="menuTipos" hidden></div>
     <button class="menu-item oculto" id="menuMist" type="button" data-mist-abrir><span class="mi-ic"><svg class="ic-caja ic-mist" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M12 10v10"/><text class="pregunta" x="12" y="6" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none">?</text><path class="tapa" d="M3 7h18v3H3z"/></svg><span>Caja misteriosa</span></span> <small id="menuMistDesde"></small></button>
-    <a class="menu-item" href="#infoTienda" data-info="Caja mixta al por mayor"><span class="mi-ic"><svg class="ic-caja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M12 10v10"/><path class="tapa" d="M3 7h18v3H3z"/></svg><span>Caja mixta al por mayor</span></span> <small>Desde ₡110.000</small></a>
-    <a class="menu-item" id="menuOutlet" href="#infoTienda" data-info="Avellana Outlet"><span class="mi-ic"><svg class="ic-caja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M12 10v10"/><path class="tapa" d="M3 7h18v3H3z"/></svg><span>Avellana Outlet</span></span> <small id="menuOutletDesde">Agotado por ahora</small></a>
     <button class="menu-item" type="button" data-encargo="">Pedir por encargo</button>
   </div>
   <div class="menu-grupo">
@@ -1460,11 +1458,11 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
     <h2 id="quienesTitulo">Quiénes somos</h2>
     <p>Somos <b>Anyelo y Belén</b>, estudiantes universitarios y apasionados por los negocios. Creamos Avellana Studio para ofrecer maquillaje de calidad a un precio justo en Costa Rica, con un servicio al cliente cercano y responsable.</p>
     <p>Importamos nuestros productos desde Estados Unidos: todos son nuevos, sellados y originales.</p>
-    <p>Así trabajamos: haces tu pedido aquí mismo, pagas por SINPE Móvil y te lo enviamos por mensajería a tu casa, a todo el país. También puedes retirarlo en nuestro punto o mandar tu propio repartidor.</p>
+    <p>Así trabajamos: haces tu pedido aquí mismo, pagas por SINPE Móvil y te lo enviamos por Correos de Costa Rica, a todo el país. También puedes retirarlo en nuestro punto o mandar tu propio repartidor.</p>
     <p>Si tu producto llega dañado o con defecto de fábrica, escríbenos dentro del día siguiente y lo resolvemos.</p>
     <ul class="q-puntos">
       <li>Pago por SINPE Móvil o efectivo</li>
-      <li>Envíos por mensajería a todo el país</li>
+      <li>Envíos por Correos de Costa Rica a todo el país</li>
       <li>Soporte directo por WhatsApp</li>
     </ul>
     <a class="btn-suave" id="quienesWhats" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
@@ -1500,68 +1498,15 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
       <summary>Envíos y entregas</summary>
       <div class="detalle">
         <p><b>Retiro en nuestro punto — gratis.</b> <span id="pieRetiro"></span> Coordinamos día y hora por WhatsApp.</p>
-        <p><b>Envío por paquetería.</b> Dentro del GAM ₡3.390 y fuera del GAM ₡3.650. Recogemos en nuestra casa y te pasamos el número de guía apenas lo despachamos.</p>
+        <p><b>Envío por Correos de Costa Rica.</b> Dentro del GAM ₡3.390 y fuera del GAM ₡3.650. Lo llevamos a Correos y te pasamos el número de guía apenas lo despachamos.</p>
         
         <p><b>Tu propio repartidor.</b> Si lo necesitas más rápido, pides tu mensajero o app de entrega y lo pagas directamente. Por WhatsApp coordinamos la hora y el punto de recogida.</p>
         <p>El envío se despacha una vez confirmado el pago.</p>
       </div>
     </details>
 
-    <details>
-      <summary>Caja mixta al por mayor</summary>
-      <div class="detalle">
-        <p>Cajas mixtas de maquillaje para revender o emprender, armadas por nosotras. Tú eliges el <b>tamaño</b> y la <b>gama</b>. Todo es <b>original, importado de EE. UU., nuevo y sellado</b>; no son productos de liquidación.</p>
-        <p style="margin:0 0 4px"><b>Mientras más piezas, menos pagas.</b> Si eliges tú los productos: desde 5 piezas (o 3 iguales) pagas el precio al por mayor de cada uno, y el precio baja <b>5 %</b> desde 50 piezas, <b>8 %</b> desde 100 y <b>10 %</b> desde 150.</p>
-        <table class="cm-tabla">
-          <thead><tr><th>Caja mixta armada por nosotras</th><th>Económica</th><th>Media</th><th>Premium</th></tr></thead>
-          <tbody>
-            <tr><td>25 piezas</td><td class="cm-cons">elige tú (precio al por mayor)</td><td>₡210.000<small>₡8.400 c/u</small></td><td>₡430.000<small>₡17.200 c/u</small></td></tr>
-            <tr><td>50 piezas</td><td>₡275.000<small>₡5.500 c/u</small></td><td>₡400.000<small>₡8.000 c/u</small></td><td class="cm-cons">consúltanos</td></tr>
-            <tr><td>100 piezas</td><td>₡500.000<small>₡5.000 c/u</small></td><td>₡780.000<small>₡7.800 c/u</small></td><td class="cm-cons">consúltanos</td></tr>
-            <tr><td>150 piezas</td><td>₡675.000<small>₡4.500 c/u</small></td><td class="cm-cons">consúltanos</td><td class="cm-cons">consúltanos</td></tr>
-          </tbody>
-        </table>
-        <p style="font-size:12.5px;color:var(--tinta-3);margin:0 0 6px">Posibles marcas — Económica: e.l.f., Wet n Wild, Revolution · Media: NYX, Maybelline, L'Oréal · Premium: Rare Beauty, Fenty, Huda.</p>
-        <p>Los productos exactos varían según la disponibilidad de cada compra. Mientras más grande la caja, más barata cada pieza.</p>
-        <a class="btn-suave" id="cmWhatsapp" style="margin-top:4px;display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/50671663526?text=Hola%2C%20me%20interesan%20las%20cajas%20al%20por%20mayor">Consultar por WhatsApp</a>
-      </div>
-    </details>
 
-    <details id="detOutlet">
-      <summary>Avellana Outlet · lotes de liquidación</summary>
-      <div class="detalle">
-        <p><b>Lotes de maquillaje de liquidación</b> con piezas surtidas, ideales para revender o surtir tu negocio. Mientras más grande el lote, menor el precio por pieza.</p>
-        <p><b>Emprendedora:</b> marcas de farmacia para empezar a revender. <b>Premium:</b> marcas de gama alta. <b>Skincare:</b> cuidado de la piel.</p>
-        <div class="outlet-galeria">
-          <img src="outlet/caja-1.webp" width="720" height="720" loading="lazy" decoding="async" alt="Caja abierta con maquillaje surtido de NYX, e.l.f., L'Oréal y Wet n Wild">
-          <img src="outlet/caja-2.webp" width="720" height="720" loading="lazy" decoding="async" alt="Lote de maquillaje surtido de e.l.f., NYX, Maybelline y Wet n Wild junto a una caja cerrada">
-          <img src="outlet/caja-3.webp" width="720" height="720" loading="lazy" decoding="async" alt="Cajas de lotes de maquillaje con productos de NYX, Maybelline, e.l.f. y L'Oréal">
-        </div>
-        <p class="outlet-ref">Imágenes de referencia. El contenido de cada lote varía según la disponibilidad.</p>
-        <table class="cm-tabla">
-          <thead><tr><th>Lote</th><th>Precio</th><th>Entrega</th></tr></thead>
-          <tbody id="outletFilas">
-            <tr><td>Caja Emprendedora<small>50, 100 y 500 piezas</small></td><td>—</td><td class="cm-cons">Agotado</td></tr>
-            <tr><td>Caja Premium<small>50, 100 y 500 piezas</small></td><td>—</td><td class="cm-cons">Agotado</td></tr>
-            <tr><td>Caja Skincare<small>50, 100 y 500 piezas</small></td><td>—</td><td class="cm-cons">Agotado</td></tr>
-          </tbody>
-        </table>
-        <p id="outletMarcas"><b>Posibles marcas a recibir:</b> NYX, e.l.f., Maybelline, entre otras.</p>
-        <p>Las piezas son surtidas: no se eligen marcas, tonos ni productos. Al ser liquidación, algunos empaques pueden presentar detalles; con gusto respondemos cualquier consulta antes de tu compra. Pago por SINPE Móvil; los lotes por encargo se cancelan al 100 % por adelantado.</p>
-        <a class="btn-suave" id="outletWhatsapp" style="margin-top:4px;display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/50671663526?text=Hola%2C%20quisiera%20que%20me%20avisen%20cuando%20haya%20lotes%20disponibles%20en%20Avellana%20Outlet.">Avísenme cuando haya lotes</a>
-      </div>
-    </details>
 
-    <details>
-      <summary>Caja misteriosa</summary>
-      <div class="detalle">
-        <p>Tú eliges <b>cuántas piezas</b> y el tamaño de tu caja. Nosotras escogemos los productos: la sorpresa se revela al abrirla.</p>
-        <p>Todo es <b>nuevo, sellado y original</b>, sin repetir productos. Cada tamaño tiene precio fijo y te decimos cuánto valdrían esas piezas compradas al detalle en la tienda: siempre pagas menos.</p>
-        <p>Si hay cajas listas, tu entrega es inmediata. Si no, la caja va por encargo y llega en <span id="pieMistDias"></span> días hábiles.</p>
-        <p>Haces el pedido acá y lo confirmas escribiéndonos por WhatsApp. Allí te indicamos el pago por SINPE Móvil. <b>No armamos ni enviamos tu caja sin el pago completo.</b></p>
-        <button class="btn-suave" type="button" style="margin-top:4px" data-mist-abrir>Quiero mi caja misteriosa</button>
-      </div>
-    </details>
 
     <details>
       <summary>Pedidos por encargo</summary>
@@ -3293,7 +3238,7 @@ function cerrarMenu(){
 // Precios calculados por el servidor desde el costo real; sin liquidación en
 // inventario los lotes salen agotados y sin precio.
 function pintarOutlet(){
-  if (!OUTLET) return;   // catálogo viejo o sin respuesta: quedan las filas fijas del HTML
+  if (!OUTLET || !$('#outletFilas')) return;   // 07/12/2026: Outlet quitado de la tienda; catálogo viejo o sin respuesta: quedan las filas fijas del HTML
   const lotes = OUTLET.tipos.flatMap(t => t.lotes);
   const conPrecio = lotes.filter(l => !l.agotado && l.precio > 0);
   $('#menuOutletDesde').textContent = conPrecio.length
@@ -4968,7 +4913,7 @@ $('#pieEncargoResto').textContent = 100 - CONFIG.ENCARGO_ADELANTO_PCT;
 if ($('#pieCajaPct')) $('#pieCajaPct').textContent = CONFIG.ENCARGO_ADELANTO_PCT;
 if ($('#pieCajaResto')) $('#pieCajaResto').textContent = 100 - CONFIG.ENCARGO_ADELANTO_PCT;
 if ($('#pieCajaDias')) $('#pieCajaDias').textContent = CONFIG.ENCARGO_DIAS_MIN + ' a ' + CONFIG.ENCARGO_DIAS_MAX;
-$('#pieMistDias').textContent = CONFIG.ENCARGO_DIAS_MIN + ' a ' + CONFIG.ENCARGO_DIAS_MAX;
+if ($('#pieMistDias')) $('#pieMistDias').textContent = CONFIG.ENCARGO_DIAS_MIN + ' a ' + CONFIG.ENCARGO_DIAS_MAX;
 cargarCatalogo();
 </script>
 <div class="aviso-cookies" id="avisoCookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
