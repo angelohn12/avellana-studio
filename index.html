@@ -505,6 +505,7 @@ body.menu-abierto{overflow:hidden}
 .btn-entrega-ya .ey-t1{font-size:14px;font-weight:600;letter-spacing:.01em}
 .btn-entrega-ya .ey-t2{font-size:12px;font-weight:400;opacity:.85}
 .btn-entrega-ya .ey-n{flex:0 0 auto;font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:12px;font-weight:500;padding:4px 9px;border-radius:999px;border:1px solid currentColor}
+.btn-entrega-ya .ey-n:empty{display:none}
 .btn-entrega-ya:hover{background:var(--hueso)}
 .btn-entrega-ya[aria-pressed="true"]{background:var(--coral);color:#FFF}
 .btn-entrega-ya[aria-pressed="true"]:hover{background:var(--coral)}
@@ -775,6 +776,10 @@ body.menu-abierto{overflow:hidden}
 .vacio{
   grid-column:1/-1;text-align:center;padding:56px 20px;color:var(--tinta-2);
 }
+.sep-encargo{grid-column:1/-1;border-top:1px solid var(--linea);padding:22px 4px 0;font-size:13px;color:var(--tinta-2);line-height:1.5}
+.sep-encargo strong{display:block;font-size:16px;color:var(--tinta);font-weight:500;letter-spacing:-.015em;margin-bottom:4px}
+.pie-encargo{grid-column:1/-1;text-align:center;padding:10px 16px 0;font-size:13.5px;color:var(--tinta-2);line-height:1.55}
+.pie-encargo .btn-grande{display:block;max-width:340px;margin:14px auto 0}
 .vacio strong{display:block;font-size:16px;color:var(--tinta);margin-bottom:8px;font-weight:500;letter-spacing:-.015em}
 
 /* ── barra inferior ───────────────────
@@ -1681,7 +1686,7 @@ let CATEGORIA = 'Todo';
 let BUSQUEDA  = '';
 let MARCA  = 'Todas';
 let PRECIO = 'todos';
-let ENTREGA_YA = false;           // botón «Entrega inmediata»: solo lo que hay en inventario
+let ENTREGA_YA = true;            // 07/12/2026: la tienda abre en «Entrega inmediata» (solo lo que hay en inventario); lo demás, con «Ver los demás productos»
 
 const RANGOS_PRECIO = [
   { id:'todos',  label:'Cualquier precio' },
@@ -2070,6 +2075,8 @@ async function cargarCatalogo(){
   pintarFiltros();
   $('#cargando').classList.add('oculto');
   $('#grilla').classList.remove('oculto');
+  if (new URLSearchParams(location.search).get('ver') === 'todo' || !PRODUCTOS.some(p => estadoStock(p).hay)) ENTREGA_YA = false;
+  actualizarFiltrosActivos();
   pintarGrilla(true);
   actualizarBarra();
   actualizarBadgeEncargos();
@@ -2444,9 +2451,9 @@ function actualizarFiltrosActivos(){
     PRODUCTOS.forEach(p => { if (estadoStock(p).hay) hayYa.add(claveGrupo(p)); });
     btnYa.classList.toggle('oculto', hayYa.size === 0 && !ENTREGA_YA);
     btnYa.setAttribute('aria-pressed', String(ENTREGA_YA));
-    $('#nEntregaYa').textContent = hayYa.size + (hayYa.size === 1 ? ' producto' : ' productos');
+    $('#nEntregaYa').textContent = '';   // 07/12/2026: sin la cantidad (Anyelo no quiere que se vea «25 productos»)
   }
-  const hayFiltro = MARCA !== 'Todas' || PRECIO !== 'todos' || CATEGORIA !== 'Todo' || BUSQUEDA.trim() !== '' || ENTREGA_YA;
+  const hayFiltro = MARCA !== 'Todas' || PRECIO !== 'todos' || CATEGORIA !== 'Todo' || BUSQUEDA.trim() !== '';
   $('#btnLimpiarFiltros').classList.toggle('oculto', !hayFiltro);
 }
 
@@ -2456,7 +2463,7 @@ function productosVisibles(){
   return PRODUCTOS.filter(p => {
     if (CATEGORIA !== 'Todo' && p.categoria !== CATEGORIA) return false;
     if (MARCA !== 'Todas' && (p.marca || '') !== MARCA) return false;
-    if (ENTREGA_YA && p.modalidad === 'encargo') return false;
+    if (ENTREGA_YA && !estadoStock(p).hay) return false;
     if (rango) {
       const precio = precioFinal(p);
       if (rango.min != null && precio < rango.min) return false;
@@ -2568,8 +2575,8 @@ function pintarGrilla(reanimar = false){
 
   if (!todos.length && ENTREGA_YA){
     g.innerHTML = `<div class="vacio"><strong>No hay entrega inmediata con estos filtros</strong>
-      Quita «Entrega inmediata» para ver todo, o pídelo por encargo.
-      <button class="btn-suave" type="button" style="margin-top:14px" data-entrega-ya>Ver todo el catálogo</button>
+      Puede que lo tengamos para pedir por encargo.
+      <button class="btn-suave" type="button" style="margin-top:14px" data-entrega-ya>Ver los demás productos</button>
     </div>`;
     return;
   }
@@ -2581,7 +2588,12 @@ function pintarGrilla(reanimar = false){
     return;
   }
 
+  // Donde empieza lo que no hay en inventario (todo lo de entrega inmediata va primero)
+  const corteEncargo = ENTREGA_YA ? -1 : todos.findIndex(gr => !gr.variantes.some(v => estadoStock(v).hay));
   g.innerHTML = grupos.map((grupo, i) => {
+    const sep = (i === corteEncargo && i > 0)
+      ? `<div class="sep-encargo"><strong>Por encargo</strong>Estos productos los traemos para usted: llegan en ${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles.</div>`
+      : '';
     const p = varianteActiva(grupo); // la variante (tono) que se muestra ahora mismo
     const est  = estadoStock(p);
     const enCarrito = CARRITO[p.id] || 0;
@@ -2614,7 +2626,7 @@ function pintarGrilla(reanimar = false){
       : (p.tono ? `<div class="prod-tono">Tono ${esc(p.tono)}</div>` : '');
 
     const porVer = APARECER && !VISTOS.has(String(p.id));
-    return `<article class="prod ${est.hay ? '' : 'agotado'}${est.clase === 'e-agotado' ? ' sin-stock' : ''}${porVer ? ' por-ver' : (reanimar ? ' entrando' : '')}" data-pid="${esc(p.id)}" style="--i:${i}">
+    return sep + `<article class="prod ${est.hay ? '' : 'agotado'}${est.clase === 'e-agotado' ? ' sin-stock' : ''}${porVer ? ' por-ver' : (reanimar ? ' entrando' : '')}" data-pid="${esc(p.id)}" style="--i:${i}">
       <div class="prod-img" data-ver="${esc(p.id)}" role="button" tabindex="0" aria-label="Ver detalle de ${esc(p.nombre)}">${tarjetaFoto(p, 400, i < 2)}</div>
       <div class="prod-cuerpo">
         ${p.marca ? `<div class="prod-marca">${esc(p.marca)}</div>` : ''}
@@ -2628,9 +2640,12 @@ function pintarGrilla(reanimar = false){
     </article>`;
   }).join('') + (todos.length > grupos.length
     ? `<button class="btn-suave" type="button" id="verMasProductos" style="grid-column:1/-1;margin:8px 0">
-         Ver más productos (${todos.length - grupos.length} más)
+         Ver más productos${ENTREGA_YA ? '' : ` (${todos.length - grupos.length} más)`}
        </button>`
-    : '');
+    : (ENTREGA_YA
+      ? `<div class="pie-encargo">Eso es todo lo que tenemos para entrega inmediata.<br>Tenemos muchos más productos para pedir por encargo.
+           <button class="btn-grande" type="button" id="verPorEncargo">Ver los demás productos</button></div>`
+      : ''));
   observarTarjetas();
 }
 
@@ -4749,7 +4764,7 @@ function pedirMist(){
    EVENTOS
    ══════════════════════════════════════════════════════════════ */
 document.addEventListener('click', (ev) => {
-  const t = ev.target.closest('[data-agregar],[data-mas],[data-menos],[data-quitar],[data-encargo],[data-encargo-libre],[data-quitar-encargo],[data-encargo-mas],[data-encargo-menos],[data-tono-abrir],[data-tono-id],[data-elegir-marca],[data-ver-marca],[data-ver-tipo],[data-menu-tipos],[data-cat],[data-precio],[data-entrega-ya],[data-copiar],[data-ver],[data-caja-marcas],[data-caja-marca],[data-caja-mas],[data-caja-menos],[data-caja-fam],[data-caja-abrir],[data-caja-con],[data-caja-continuar],[data-caja-vaciar],[data-caja-seguir],[data-caja-solo-ya],[data-caja-editar],[data-caja-todo],[data-mist-abrir],[data-mist-tam],[data-mist-entrega],[data-mist-mas],[data-mist-menos],[data-mist-pedir],#btnCaja,#btnBarraCaja,#verMisEncargos,#verMiCarrito,#irCheckout,#irEncargos,#seguirComprando,#btnCarrito,#btnVerCarrito,#btnEncargos,#btnBarraEncargos,#btnCerrar,#btnLimpiarFiltros,#verMasProductos');
+  const t = ev.target.closest('[data-agregar],[data-mas],[data-menos],[data-quitar],[data-encargo],[data-encargo-libre],[data-quitar-encargo],[data-encargo-mas],[data-encargo-menos],[data-tono-abrir],[data-tono-id],[data-elegir-marca],[data-ver-marca],[data-ver-tipo],[data-menu-tipos],[data-cat],[data-precio],[data-entrega-ya],[data-copiar],[data-ver],[data-caja-marcas],[data-caja-marca],[data-caja-mas],[data-caja-menos],[data-caja-fam],[data-caja-abrir],[data-caja-con],[data-caja-continuar],[data-caja-vaciar],[data-caja-seguir],[data-caja-solo-ya],[data-caja-editar],[data-caja-todo],[data-mist-abrir],[data-mist-tam],[data-mist-entrega],[data-mist-mas],[data-mist-menos],[data-mist-pedir],#btnCaja,#btnBarraCaja,#verMisEncargos,#verMiCarrito,#irCheckout,#irEncargos,#seguirComprando,#btnCarrito,#btnVerCarrito,#btnEncargos,#btnBarraEncargos,#btnCerrar,#btnLimpiarFiltros,#verMasProductos,#verPorEncargo');
   if (!t) return;
 
   // Caja misteriosa
@@ -4781,6 +4796,14 @@ document.addEventListener('click', (ev) => {
   }
   if (t.id === 'btnCaja' || t.id === 'btnBarraCaja') return verCaja();
 
+  if (t.id === 'verPorEncargo'){
+    const yaVistos = $$('#grilla .prod').length;
+    ENTREGA_YA = false;
+    actualizarFiltrosActivos();
+    limiteGrilla = yaVistos + TANDA_GRILLA;
+    pintarGrilla(false);
+    return;
+  }
   if (t.id === 'verMasProductos'){
     limiteGrilla += TANDA_GRILLA;
     pintarGrilla(false);
@@ -4849,7 +4872,7 @@ document.addEventListener('click', (ev) => {
     return;
   }
   if (t.id === 'btnLimpiarFiltros'){
-    CATEGORIA = 'Todo'; MARCA = 'Todas'; PRECIO = 'todos'; BUSQUEDA = ''; ENTREGA_YA = false;
+    CATEGORIA = 'Todo'; MARCA = 'Todas'; PRECIO = 'todos'; BUSQUEDA = '';
     $('#buscar').value = '';
     $$('#filtros .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.cat === CATEGORIA));
     $('#filtroMarca').value = MARCA;
