@@ -102,7 +102,7 @@ export function preguntasFrecuentes() {
     ['¿Qué pasa si el producto que quiero no está en stock?',
       `Lo traemos por encargo. Tarda de ${T.diasEncargo} en llegar. Se paga el 70 % al confirmar y el 30 % cuando el producto ya está en Costa Rica, antes de la entrega. El precio y el plazo se confirman por WhatsApp antes de pagar.`],
     ['¿Cuánto cuesta el envío?',
-      `${colones(T.envioGam)} a cualquier parte del país, dentro o fuera de la GAM. Se envía por Correos de Costa Rica a todo el país, con número de guía.`],
+      `${colones(T.envioGam)} a cualquier parte del país, dentro o fuera de la GAM. Se envía por Correos de Costa Rica, con número de guía.`],
     ['¿Cómo se paga?',
       'Por SINPE Móvil. Si retiras en nuestro punto, también puedes pagar en efectivo. No pedimos datos de tarjeta ni de cuenta bancaria.'],
     ['¿Venden al por mayor?',
