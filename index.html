@@ -2570,7 +2570,8 @@ function ordenarGrupos(grupos){
 function pintarGrilla(reanimar = false){
   if (reanimar) limiteGrilla = TANDA_GRILLA;
   const todos = ordenarGrupos(agruparProductos(productosVisibles()));
-  const grupos = todos.slice(0, limiteGrilla);
+  // En «Entrega inmediata» sale todo de una vez (hasta 60): no tiene sentido «Ver más» por 1 o 2 productos
+  const grupos = todos.slice(0, ENTREGA_YA ? Math.max(limiteGrilla, 60) : limiteGrilla);
   const g = $('#grilla');
 
   if (!todos.length && ENTREGA_YA){
