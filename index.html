@@ -1438,7 +1438,6 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
     </button>
     <div class="menu-sub" id="menuTipos" hidden></div>
     <button class="menu-item oculto" id="menuMist" type="button" data-mist-abrir><span class="mi-ic"><svg class="ic-caja ic-mist" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M12 10v10"/><text class="pregunta" x="12" y="6" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none">?</text><path class="tapa" d="M3 7h18v3H3z"/></svg><span>Caja misteriosa</span></span> <small id="menuMistDesde"></small></button>
-    <button class="menu-item" type="button" data-encargo="">Pedir por encargo</button>
   </div>
   <div class="menu-grupo">
     <p class="menu-rotulo">Ayuda</p>
@@ -1508,20 +1507,6 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
 
 
 
-    <details>
-      <summary>Pedidos por encargo</summary>
-      <div class="detalle">
-        <p>Algunos productos los traemos por encargo. Si lo que buscas no aparece en el catálogo o está agotado, pídelo por encargo y te decimos si podemos conseguirlo, cuánto costaría y en cuánto tiempo llega.</p>
-        <ol>
-          <li>Busca "Pedir por encargo" en cualquier producto agotado, o escribe tú el que quieras — se va agregando a tu <b>lista de encargos</b> (arriba a la derecha).</li>
-          <li>Agrega todos los que quieras: no hay que mandarlos uno por uno.</li>
-          <li>Cuando termines, abre tu lista, pon tu nombre y WhatsApp una sola vez, y mándala completa.</li>
-          <li>Puedes escribirnos por WhatsApp para confirmar precio y tiempo de cada uno antes de pedirte nada.</li>
-        </ol>
-        <p>Los encargos tardan de <span id="pieEncargoDias"></span> días hábiles en llegar. Para encargarlos pedimos el <b><span id="pieEncargoPct"></span>%</b> del valor al confirmar y el <b><span id="pieEncargoResto"></span>%</b> restante cuando el producto ya esté en Costa Rica, antes de entregártelo. Todo se confirma por WhatsApp antes de que pagues nada.</p>
-        <button class="btn-suave" type="button" style="margin-top:4px" data-encargo="">Pedir algo por encargo</button>
-      </div>
-    </details>
 
     <details>
       <summary>Cambios y devoluciones</summary>
@@ -1840,6 +1825,7 @@ function estaPublicado(p){
 // Si la clienta ya tiene en el carrito TODAS las unidades que hay (el tope lo pone el stock,
 // no el máximo por pedido), no puede sumar más: le ofrecemos pedir las demás por encargo.
 function masPorEncargoHtml(p, enCarrito){
+  return ''; // 08/12/2026: sin ofrecer encargos (Anyelo)
   const hay = (Number(p.stock) || 0) > 0 && p.modalidad !== 'encargo';
   if (!hay || enCarrito < topeDe(p) || topeDe(p) >= topeMaximo(p)) return '';
   const d = (p.marca ? p.marca + ' ' : '') + p.nombre + (p.tono ? ', tono ' + p.tono : '');
@@ -2524,8 +2510,7 @@ function pintarGrilla(reanimar = false){
   }
   if (!todos.length){
     g.innerHTML = `<div class="vacio"><strong>No encontramos nada</strong>
-      Prueba con otra palabra, o pídelo por encargo y te decimos si podemos conseguirlo.
-      <button class="btn-suave" type="button" style="margin-top:14px" data-encargo="${esc(BUSQUEDA.trim())}">Pedirlo por encargo</button>
+      Prueba con otra palabra o quita algún filtro.
     </div>`;
     return;
   }
@@ -2550,7 +2535,7 @@ function pintarGrilla(reanimar = false){
       // agotó el stock — la clienta no tiene por qué distinguir el motivo,
       // en los dos casos la solución es la misma: pedirlo por encargo.
       const descripcion = (p.marca ? p.marca + ' ' : '') + p.nombre + (p.tono ? ', tono ' + p.tono : '');
-      control = `<button class="btn-avisar" type="button" data-encargo="${esc(descripcion)}" data-encargo-id="${esc(p.id)}">Pedir por encargo</button>`;
+      control = ''; // 08/12/2026: agotado = solo la etiqueta, sin botón de encargo
     } else if (enCarrito > 0){
       control = `<div class="paso-cant">
           <button type="button" data-menos="${esc(p.id)}" aria-label="Quitar una unidad">−</button>
@@ -2614,7 +2599,7 @@ function htmlDetalleProducto(p){
   let control;
   if (!est.hay){
     const descripcion = (p.marca ? p.marca + ' ' : '') + p.nombre + (p.tono ? ', tono ' + p.tono : '');
-    control = `<button class="btn-avisar" type="button" data-encargo="${esc(descripcion)}" data-encargo-id="${esc(p.id)}">Pedir por encargo</button>`;
+    control = ''; // 08/12/2026: sin botón de encargo
   } else if (enCarrito > 0){
     control = `<div class="paso-cant">
         <button type="button" data-menos="${esc(p.id)}" aria-label="Quitar una unidad">−</button>
@@ -3036,7 +3021,6 @@ function bannerAgotados(lista, alConfirmar){
       ? `Solo quedan <b>${a.quedan}</b> de <b>${esc(nombre)}</b>. Dejamos en tu carrito las que sí hay.`
       : `Otra clienta se llevó la última unidad de <b>${esc(nombre)}</b> hace un momento.`;
     return `<div class="agotado-fila"><p>${texto}</p>
-      <button class="btn-suave" type="button" data-encargo="${esc(descripcion)}" data-encargo-id="${esc(a.id)}">Pedir por encargo · ${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles</button>
     </div>`;
   }).join('');
   const quedaAlgo = Object.keys(CARRITO).length > 0;
@@ -3132,7 +3116,7 @@ function verCarrito(){
   };
   const nEncAviso = totalEncargos();
   const html = `
-    <div class="aviso-tipo"><b>Entrega inmediata:</b> todo lo de este carrito lo tenemos en mano.${nEncAviso ? ` Tus ${nEncAviso} ${nEncAviso === 1 ? 'producto' : 'productos'} por encargo van en otra lista.<button type="button" id="verMisEncargos">Ver encargos</button>` : ` Lo que va por encargo se pide aparte (${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles).`}</div>
+    ${nEncAviso ? `<div class="aviso-tipo">Tus ${nEncAviso} ${nEncAviso === 1 ? 'producto' : 'productos'} por encargo van en otra lista.<button type="button" id="verMisEncargos">Ver encargos</button></div>` : ''}
     ${avisoMayoreoHtml(lineas.map(({ p, n }) => ({ p, n, mayor: aplicaMayoreo(p) })), true)}
     ${lineas.map(({p, n}) => {
       const mayor = aplicaMayoreo(p);
