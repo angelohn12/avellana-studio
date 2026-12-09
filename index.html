@@ -2517,9 +2517,8 @@ function pintarGrilla(reanimar = false){
   const g = $('#grilla');
 
   if (!todos.length && ENTREGA_YA){
-    g.innerHTML = `<div class="vacio"><strong>No hay entrega inmediata con estos filtros</strong>
-      Puede que lo tengamos para pedir por encargo.
-      <button class="btn-suave" type="button" style="margin-top:14px" data-entrega-ya>Ver los demás productos</button>
+    g.innerHTML = `<div class="vacio"><strong>No encontramos productos con estos filtros</strong>
+      Prueba con otra búsqueda o quita algún filtro.
     </div>`;
     return;
   }
@@ -2588,10 +2587,7 @@ function pintarGrilla(reanimar = false){
     ? `<button class="btn-suave" type="button" id="verMasProductos" style="grid-column:1/-1;margin:8px 0">
          Ver más productos${ENTREGA_YA ? '' : ` (${todos.length - grupos.length} más)`}
        </button>`
-    : (ENTREGA_YA
-      ? `<div class="pie-encargo">Eso es todo lo que tenemos para entrega inmediata.<br>Tenemos muchos más productos para pedir por encargo.
-           <button class="btn-grande" type="button" id="verPorEncargo">Ver los demás productos</button></div>`
-      : ''));
+    : ''); // 08/12/2026: sin pie que empuje a encargos (Anyelo: «suena re mal»)
   observarTarjetas();
 }
 
