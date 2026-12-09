@@ -27,7 +27,7 @@ export async function onRequest({ request, params }) {
   const foto = (v.find(x => x.foto) || {}).foto || origin + '/icon-512.png';
   const desc = (v.find(x => x.descripcion) || {}).descripcion || '';
   const titulo = `${g.nombre}${g.marca ? ' de ' + g.marca : ''}`;
-  const metaDesc = (desc ? desc + ' ' : '') + `Precio en Costa Rica: ${colones(min)}. ${conStock.length ? 'Entrega inmediata' : 'Por encargo'}. Pedidos por WhatsApp ${TIENDA.whatsappVisible}, pago por SINPE Móvil, envíos a todo el país.`;
+  const metaDesc = (desc ? desc + ' ' : '') + `Precio en Costa Rica: ${colones(min)}. ${conStock.length ? 'Entrega inmediata' : v.some(x => Number(x.pronto) === 1) ? 'Disponible pronto' : 'Por encargo'}. Pedidos por WhatsApp ${TIENDA.whatsappVisible}, pago por SINPE Móvil, envíos a todo el país.`;
   const canonical = origin + '/p/' + g.slug;
   const tonos = v.filter(x => x.tono).map(x => x.tono);
 
