@@ -1839,7 +1839,7 @@ function estadoStock(p){
   const s = Number(p.stock) || 0;
   // 06/12/2026: lo que era de stock y se vendió se ve como «Agotado» (sigue pudiéndose pedir por encargo)
   // 08/12/2026: si viene en una «Compra en camino» del panel, «Disponible pronto» en vez de «Agotado»
-  if (!esEncargo && s <= 0 && Number(p.pronto) === 1) return { clase:'e-pronto', texto:'Disponible pronto', hay:false };
+  if (s <= 0 && Number(p.pronto) === 1) return { clase:'e-pronto', texto:'Disponible pronto', hay:false };
   if (!esEncargo && s <= 0) return { clase:'e-agotado', texto:'Agotado', hay:false };
   if (esEncargo || s <= 0) return { clase:'e-encargo', texto:'Por encargo · ' + CONFIG.ENCARGO_DIAS_MIN + '-' + CONFIG.ENCARGO_DIAS_MAX + ' días', hay:false };
   // Escasez honesta: el número real de unidades libres (el servidor ya descontó lo apartado)
