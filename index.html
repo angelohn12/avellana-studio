@@ -4887,9 +4887,6 @@ const DEMO = [
 $('#pieRetiro').textContent = CONFIG.RETIRO + '.';
 $('#pieWhats').textContent  = 'WhatsApp ' + CONFIG.WHATSAPP_VISIBLE;
 $$('.numerosWhats').forEach(el => { el.textContent = numerosWhatsapp(); });
-$('#pieEncargoDias').textContent = CONFIG.ENCARGO_DIAS_MIN + ' a ' + CONFIG.ENCARGO_DIAS_MAX;
-$('#pieEncargoPct').textContent  = CONFIG.ENCARGO_ADELANTO_PCT;
-$('#pieEncargoResto').textContent = 100 - CONFIG.ENCARGO_ADELANTO_PCT;
 if ($('#pieCajaPct')) $('#pieCajaPct').textContent = CONFIG.ENCARGO_ADELANTO_PCT;
 if ($('#pieCajaResto')) $('#pieCajaResto').textContent = 100 - CONFIG.ENCARGO_ADELANTO_PCT;
 if ($('#pieCajaDias')) $('#pieCajaDias').textContent = CONFIG.ENCARGO_DIAS_MIN + ' a ' + CONFIG.ENCARGO_DIAS_MAX;
