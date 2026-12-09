@@ -2117,11 +2117,16 @@ function asignarTipos(){
   });
 }
 
+// 08/12/2026: «Ver productos» (portada y menú) muestra solo lo que hay en inventario.
+// Si un día no hubiera nada en inventario, se usa todo el catálogo para no dejar la tienda vacía.
+function hayInventario(){ return PRODUCTOS.some(p => estadoStock(p).hay); }
+function productosParaVer(){ return hayInventario() ? PRODUCTOS.filter(p => estadoStock(p).hay) : PRODUCTOS; }
+
 // Cuántos productos (agrupando tonos) hay por tipo, en el orden del menú
 function tiposConConteo(){
   const vistos = new Set();
   const cuentas = {};
-  PRODUCTOS.forEach(p => {
+  productosParaVer().forEach(p => {
     const k = claveGrupo(p);
     if (vistos.has(k)) return;
     vistos.add(k);
@@ -2134,7 +2139,7 @@ function tiposConConteo(){
 }
 
 // Deja el catálogo mostrando solo lo elegido (marca y/o tipo) y baja a la lista
-function aplicarVista({ marca = 'Todas', tipo = 'Todo', ya = false } = {}){
+function aplicarVista({ marca = 'Todas', tipo = 'Todo', ya = hayInventario() } = {}){
   MARCA = marca; CATEGORIA = tipo; PRECIO = 'todos'; BUSQUEDA = ''; ENTREGA_YA = ya;
   $('#buscar').value = '';
   $('#filtroMarca').value = MARCA;
@@ -2151,7 +2156,7 @@ function aplicarVista({ marca = 'Todas', tipo = 'Todo', ya = false } = {}){
 function abrirElegirMarca(){
   const vistos = new Set();
   const cuentas = new Map();
-  PRODUCTOS.forEach(p => {
+  productosParaVer().forEach(p => {
     if (!p.marca) return;
     const k = claveGrupo(p);
     if (vistos.has(k)) return;
@@ -2171,7 +2176,7 @@ function pintarMenuTipos(){
   const caja = $('#menuTipos');
   if (!caja) return;
   caja.innerHTML =
-    `<button class="menu-sub-item" type="button" data-ver-tipo="">Todo el catálogo</button>` +
+    `<button class="menu-sub-item" type="button" data-ver-tipo="">Todos los productos</button>` +
     tiposConConteo().map(({ tipo, n }) =>
       `<button class="menu-sub-item" type="button" data-ver-tipo="${esc(tipo)}">${esc(tipo)}<small>${esc(TIPOS_AYUDA[tipo] || '')} · ${n}</small></button>`).join('');
 }
