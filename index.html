@@ -3482,12 +3482,12 @@ function refrescarTotales(){
   const aviso = $('#avisoFormaPago');
   if (aviso) {
     aviso.innerHTML = e.modo === 'retiro'
-      ? `<b>Cómo se paga.</b> Al confirmar te mostramos el número de <b>SINPE Móvil</b> y el monto total. También puedes pagar en <b>efectivo</b> al retirar.`
+      ? `<b>Cómo quieres confirmar tu pedido.</b><br>• <b>Pagar ahora por SINPE Móvil:</b> te mostramos el número y el monto total.<br>• <b>Confirmar por WhatsApp:</b> escríbenos y te ayudamos a confirmar el pedido. También puedes pagar en <b>efectivo</b> al retirar.`
       : e.modo === 'contra_entrega'
         ? `<b>Cómo se paga.</b> Al confirmar, escríbenos al <b>${esc(numerosWhatsapp())}</b> para confirmar tu pedido y tu dirección. Pagas <b>al recibir</b>, por SINPE Móvil o efectivo, el monto total que incluye el 3 % de contra entrega. Lo llevamos a tu casa.`
         : e.modo === 'expres'
           ? `<b>Cómo se paga.</b> Al confirmar, escríbenos al <b>${esc(numerosWhatsapp())}</b> para coordinar la recogida. Allí te indicamos el monto total a pagar por <b>SINPE Móvil</b>.`
-          : `<b>Cómo se paga.</b> Al confirmar te mostramos el número de <b>SINPE Móvil</b> y el monto total. En la descripción del SINPE pon tu número de pedido. Cuando recibimos tu pago, preparamos tu envío.`;
+          : `<b>Cómo quieres confirmar tu pedido.</b><br>• <b>Pagar ahora por SINPE Móvil:</b> te mostramos el número y el monto total. Pon tu número de pedido en la descripción del SINPE y nosotros armamos el envío.<br>• <b>Confirmar por WhatsApp:</b> escríbenos y te ayudamos a confirmar el pedido y el pago.`;
     if (enModoMist()) {
       // La misteriosa se arma después, con el pago hecho: nunca antes
       const inmediata = MIST.entrega === 'inmediata';
