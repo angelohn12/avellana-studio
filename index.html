@@ -1480,7 +1480,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
         <ol>
           <li>Elige tus productos y agrégalos al carrito.</li>
           <li>Confirma el pedido con tu nombre, teléfono y dirección.</li>
-          <li>Te mostramos el monto y el número de SINPE Móvil para pagar de una vez. En la descripción del SINPE pones tu número de pedido.</li>
+          <li>Te mostramos el monto total y el número de SINPE Móvil. En la descripción del SINPE pones tu número de pedido.</li>
           <li>Apenas llega tu pago, preparamos tu envío y te pasamos el número de guía. Si retiras en nuestro punto, también puedes pagar en efectivo.</li>
           <li>¿Dudas? Escríbenos al <b class="numerosWhats"></b>.</li>
         </ol>
@@ -3485,12 +3485,12 @@ function refrescarTotales(){
   const aviso = $('#avisoFormaPago');
   if (aviso) {
     aviso.innerHTML = e.modo === 'retiro'
-      ? `<b>Cómo se paga.</b> Al confirmar te mostramos el número de <b>SINPE Móvil</b> y el monto para pagar de una vez. También puedes pagar en <b>efectivo</b> al retirar.`
+      ? `<b>Cómo se paga.</b> Al confirmar te mostramos el número de <b>SINPE Móvil</b> y el monto total. También puedes pagar en <b>efectivo</b> al retirar.`
       : e.modo === 'contra_entrega'
         ? `<b>Cómo se paga.</b> Al confirmar, escríbenos al <b>${esc(numerosWhatsapp())}</b> para confirmar tu pedido y tu dirección. Pagas <b>al recibir</b>, por SINPE Móvil o efectivo, el monto total que incluye el 3 % de contra entrega. Lo llevamos a tu casa.`
         : e.modo === 'expres'
           ? `<b>Cómo se paga.</b> Al confirmar, escríbenos al <b>${esc(numerosWhatsapp())}</b> para coordinar la recogida. Allí te indicamos el monto total a pagar por <b>SINPE Móvil</b>.`
-          : `<b>Cómo se paga.</b> Al confirmar te mostramos el número de <b>SINPE Móvil</b> y el monto exacto para pagar de una vez. Apenas llega tu pago, preparamos tu envío.`;
+          : `<b>Cómo se paga.</b> Al confirmar te mostramos el número de <b>SINPE Móvil</b> y el monto total. En la descripción del SINPE pon tu número de pedido. Cuando recibimos tu pago, preparamos tu envío.`;
     if (enModoMist()) {
       // La misteriosa se arma después, con el pago hecho: nunca antes
       const inmediata = MIST.entrega === 'inmediata';
