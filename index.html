@@ -376,7 +376,10 @@ body.menu-abierto{overflow:hidden}
   padding:9px 0;font-size:10.5px;font-weight:500;
   letter-spacing:.11em;text-transform:uppercase;line-height:1.5;
 }
-.franja-pista{display:flex;width:max-content;animation:franja-mover 70s linear infinite;will-change:transform}
+.franja-pista{display:flex;justify-content:center}
+.franja{background:var(--cafe);padding:8px 12px;font-size:10.5px}
+.franja-grupo span:last-child::after{display:none}
+@media(max-width:420px){.franja-grupo span{padding:0 12px}}
 .franja:hover .franja-pista,.franja:active .franja-pista{animation-play-state:paused}
 .franja-grupo{display:flex;flex:0 0 auto}
 .franja-grupo span{padding:0 26px;position:relative}
@@ -1318,6 +1321,64 @@ body:has(#velo:not(.oculto)) .aviso-cookies{display:none}
 .outlet-galeria img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
 .outlet-ref{font-size:12px;color:var(--tinta-3);margin:0 0 10px}
 .cm-tabla td.cm-cons{font-weight:400;color:var(--tinta-3);text-align:center;white-space:normal}
+
+/* ══ 12/12/2026 — estructura nueva de la portada ══════════════════════════════
+   Orden: promesa → lo disponible hoy (riel con precio) → cómo comprar → todo el catálogo
+   disponible → más vendidos → marcas. Sin foto que rota, sin cinta que se mueve. */
+::selection{background:var(--rosa);color:var(--cafe)}
+.hero,.hero.con-fotos{display:block;padding:34px 0 8px;border-bottom:0}
+.hero-texto{max-width:620px}
+.hero h1{font-size:clamp(40px,11vw,64px);line-height:1;letter-spacing:-.015em;max-width:12ch;margin:0 0 16px;color:var(--cafe);font-weight:400}
+.hero h1 em{display:block;font-style:italic;color:var(--coral)}
+.hero h1 em::after{display:none}
+.hero p{font-size:16px;line-height:1.55;max-width:38ch;color:var(--tinta-2)}
+.hero-acciones{display:flex;flex-direction:column;gap:12px;margin:24px 0 0;max-width:420px}
+.hero-acciones .hero-caja{margin:0;text-align:center;padding:16px 20px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.hero-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border:1.5px solid var(--cafe);
+  color:var(--cafe);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-radius:10px}
+.hero-wa:hover{background:var(--cafe);color:#fff}
+@media(min-width:640px){.hero-acciones{flex-direction:row}.hero-acciones>*{flex:1}}
+.hero-riel-cab{display:flex;align-items:baseline;justify-content:space-between;margin:40px 0 14px}
+.hero-riel-cab h2,.titulo-seccion,.como-comprar h2,.marcas-bloque h2{font-family:"DM Serif Display","Playfair Respaldo",Georgia,serif;font-weight:400;color:var(--cafe);letter-spacing:0}
+.hero-riel-cab h2{font-size:26px;margin:0}
+.hero-riel-cab a{color:var(--coral);font-size:14px;font-weight:600;text-underline-offset:4px}
+.hero-riel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 18px;scrollbar-width:none}
+.hero-riel::-webkit-scrollbar{display:none}
+.hr-item{flex:0 0 152px;scroll-snap-align:start;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.hr-foto{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1.12;background:#FBEDEE;border-radius:12px;overflow:hidden}
+.hr-foto img{width:80%;height:80%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s var(--curva)}
+.hr-item:hover .hr-foto img{transform:scale(1.05)}
+.hr-item:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:12px}
+.hr-marca{display:block;margin:10px 0 2px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);font-weight:600}
+.hr-nombre{display:block;font-size:14px;line-height:1.3;color:var(--tinta);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hr-precio{display:block;margin-top:4px;font-weight:600;font-size:15px;color:var(--cafe);font-variant-numeric:tabular-nums}
+@media(min-width:760px){.hr-item{flex-basis:190px}.hero-riel{margin:0;padding:0 0 18px}}
+
+.como-comprar{margin:26px 0 0;padding:28px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.como-comprar h2{font-size:26px;margin:0 0 18px}
+.como-comprar ol{list-style:none;margin:0;padding:0;counter-reset:paso;display:grid;gap:18px}
+.como-comprar li{counter-increment:paso;display:grid;grid-template-columns:44px 1fr;column-gap:12px}
+.como-comprar li::before{content:counter(paso);grid-row:span 2;font-family:"DM Serif Display",Georgia,serif;font-size:34px;line-height:1;color:var(--rosa)}
+.como-comprar b{font-weight:600;font-size:16px;color:var(--cafe)}
+.como-comprar span{font-size:14.5px;color:var(--tinta-2);line-height:1.5}
+@media(min-width:760px){.como-comprar ol{grid-template-columns:repeat(3,1fr);gap:28px}}
+
+.titulo-seccion{font-size:28px;margin:36px 0 14px}
+.marcas-bloque{margin:40px 0 10px;padding-top:28px;border-top:1px solid var(--linea)}
+.marcas-bloque h2{font-size:26px;margin:0 0 14px}
+.marcas-bloque ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.marcas-bloque li a{display:inline-block;padding:10px 16px;border:1px solid var(--linea);border-radius:999px;color:var(--cafe);text-decoration:none;font-size:14px;font-weight:500}
+.marcas-bloque li a:hover{border-color:var(--coral);color:var(--coral)}
+.marcas-todas{display:inline-block;margin-top:16px;color:var(--coral);font-weight:600;font-size:14px;text-underline-offset:4px}
+
+/* Aviso de disponibilidad: dentro del catálogo y discreto, no arriba de todo */
+.banda-demo{margin:12px 0;border-radius:10px;font-size:12.5px}
+/* Aviso de cookies más compacto en celular */
+@media(max-width:640px){
+  .aviso-cookies{padding:12px 14px;font-size:12.5px;line-height:1.45;bottom:8px;left:8px;right:8px}
+  .aviso-cookies p{margin:0 0 10px}
+  .aviso-cookies .ac-botones button{padding:10px 0;font-size:12px}
+}
 </style>
 <!-- Meta Pixel (conjunto de datos «Avellana Studio»): SOLO se carga si la clienta acepta en el aviso de cookies -->
 <script>
@@ -1338,7 +1399,6 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
 
 <a class="saltar" href="#grilla">Saltar al catálogo</a>
 
-<div id="bandaDemo" class="banda-demo oculto"></div>
 
 <aside class="franja" aria-label="Avisos de la tienda"><div class="franja-pista" id="franjaPista"><div class="franja-grupo"><span>Envíos a todo el país</span><span>Retiro gratis en San José</span><span>Al por mayor desde 5 productos surtidos</span></div></div></aside>
 
@@ -1369,39 +1429,29 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
 
 <main class="wrap">
   <section class="hero con-fotos" id="hero">
-    <div>
-      <p class="hero-eyebrow">Belleza que florece · Costa Rica</p>
-      <h1>Maquillaje y skincare, <em>traído para ti</em></h1>
-      <p>Elige lo tuyo, haz tu pedido y paga por SINPE Móvil aquí mismo.</p>
-      <a class="hero-caja hero-ver" href="#explorar" data-elegir-marca>Ver productos</a>
-      <ul class="hero-confianza" aria-label="Por qué comprar en Avellana">
-        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Productos originales y sellados</li>
-        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-8-8 12-3-5-9 1Z"/></svg>Importados de EE. UU. por nosotros</li>
-        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Haz tu pedido y paga por SINPE aquí mismo</li>
-      </ul>
-      <div class="hero-trust">
-        <a href="#infoTienda">¿Cómo funciona?</a>
-        <a href="#quienes">Quiénes somos</a>
-        <a href="#" data-contacto>Contáctanos</a>
+    <div class="hero-texto">
+      <h1>Maquillaje original. <em>Entrega inmediata.</em></h1>
+      <p>Importado de EE.&nbsp;UU., sellado y en stock en Costa Rica. Pides aquí y pagas por SINPE&nbsp;Móvil.</p>
+      <div class="hero-acciones">
+        <a class="hero-caja hero-ver" href="#explorar" data-elegir-marca>Ver lo disponible</a>
+        <a class="hero-wa" id="heroWhats" href="https://wa.me/50671663526" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
     </div>
-    <div class="hero-fotos" id="heroFotos"><div class="hero-foto-marco"></div></div>
+    <div class="hero-riel-cab oculto" id="heroRielCab"><h2>Disponible hoy</h2><a href="#explorar" data-elegir-marca>Ver todo</a></div>
+    <div class="hero-riel" id="heroRiel" aria-label="Productos disponibles hoy"></div>
+    <div class="hero-fotos" id="heroFotos" hidden><div class="hero-foto-marco"></div></div>
   </section>
 
-  <section class="mist-banner oculto" id="bloqueMist" aria-labelledby="mistTitulo">
-    <p class="hero-eyebrow" style="animation:none">Nuevo en Avellana</p>
-    <h2 id="mistTitulo">Caja misteriosa</h2>
-    <p>Tú eliges cuántas piezas y nosotras elegimos la magia. Siempre pagas menos que su valor al detalle.</p>
-    <button class="hero-caja" type="button" data-mist-abrir>Quiero mi caja misteriosa</button>
-    <span class="hero-caja-nota" id="mistDesde"></span>
+  <section class="como-comprar" aria-labelledby="ccTitulo">
+    <h2 id="ccTitulo">Cómo comprar</h2>
+    <ol>
+      <li><b>Elige</b><span>Agrega al carrito lo que quieras de lo disponible.</span></li>
+      <li><b>Paga por SINPE Móvil</b><span>Te damos el monto y el número. Si retiras, también en efectivo.</span></li>
+      <li><b>Recíbelo</b><span>Por Correos a todo el país, mensajería en San José o retiro en nuestro punto.</span></li>
+    </ol>
   </section>
 
-  <section class="mas-vendidos oculto" id="bloqueMasVendidos" aria-labelledby="mvTitulo">
-    <h2 id="mvTitulo">Más vendidos</h2>
-    <p class="mv-sub">Lo que más están pidiendo nuestras clientas</p>
-    <div class="grilla" id="masVendidos"></div>
-  </section>
-
+  <h2 class="titulo-seccion" id="explorarTitulo">Todo lo disponible</h2>
   <div class="buscador" id="explorar">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
     <input type="search" id="buscar" placeholder="Buscar un producto o marca…" aria-label="Buscar productos">
@@ -1419,6 +1469,8 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
     <button class="btn-limpiar-filtros oculto" id="btnLimpiarFiltros" type="button">Limpiar filtros</button>
   </div>
 
+  <div id="bandaDemo" class="banda-demo oculto"></div>
+
   <div id="cargando" class="grilla" aria-busy="true" aria-label="Cargando el catálogo">
     <div class="hueso"><div class="h-img"></div><div class="h-linea corta"></div><div class="h-linea media"></div><div class="h-linea corta"></div><div class="h-boton"></div></div>
     <div class="hueso"><div class="h-img"></div><div class="h-linea corta"></div><div class="h-linea media"></div><div class="h-linea corta"></div><div class="h-boton"></div></div>
@@ -1427,6 +1479,25 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
   </div>
 
   <div class="grilla oculto" id="grilla" tabindex="-1"></div>
+
+  <section class="mas-vendidos oculto" id="bloqueMasVendidos" aria-labelledby="mvTitulo">
+    <h2 id="mvTitulo">Más vendidos</h2>
+    <p class="mv-sub">Lo que más están pidiendo nuestras clientas</p>
+    <div class="grilla" id="masVendidos"></div>
+  </section>
+
+  <section class="mist-banner oculto" id="bloqueMist" aria-labelledby="mistTitulo">
+    <h2 id="mistTitulo">Caja misteriosa</h2>
+    <p>Tú eliges cuántas piezas y nosotras elegimos la magia. Siempre pagas menos que su valor al detalle.</p>
+    <button class="hero-caja" type="button" data-mist-abrir>Quiero mi caja misteriosa</button>
+    <span class="hero-caja-nota" id="mistDesde"></span>
+  </section>
+
+  <section class="marcas-bloque oculto" id="bloqueMarcas" aria-labelledby="marcasTitulo">
+    <h2 id="marcasTitulo">Marcas disponibles</h2>
+    <ul id="listaMarcas"></ul>
+    <a class="marcas-todas" href="/marcas">Ver todas las marcas</a>
+  </section>
 </main>
 
 <div class="menu-fondo" id="menuFondo"></div>
@@ -2258,9 +2329,52 @@ function revuelto(lista){
   return arr;
 }
 
+// 12/12/2026 — primera pantalla nueva: en vez de una foto que rota, un riel con lo que
+// de verdad hay hoy (foto, marca, nombre y precio). Solo productos con stock; nada inventado.
+function pintarHeroRiel(){
+  const riel = $('#heroRiel'), cab = $('#heroRielCab');
+  if (!riel) return false;
+  const conStock = unaFotoPorProducto(PRODUCTOS.filter(p => p.foto && estadoStock(p).hay));
+  conStock.sort((a, b) => (esPortada(b) ? 1 : 0) - (esPortada(a) ? 1 : 0));
+  const lista = conStock.slice(0, 10);
+  if (!lista.length){ riel.innerHTML = ''; cab && cab.classList.add('oculto'); return true; }
+  cab && cab.classList.remove('oculto');
+  riel.innerHTML = lista.map(p => {
+    const partes = String(p.nombre || '').split(/\s+[—–-]\s+/);
+    const linea = partes[0], tipo = partes[1] || '';
+    return `<button type="button" class="hr-item" data-hr="${esc(p.id)}">
+      <span class="hr-foto"><img src="${esc(fotoAncho(p.foto, 360))}" alt="" loading="lazy"></span>
+      <span class="hr-marca">${esc(p.marca || '')}</span>
+      <span class="hr-nombre">${esc(tipo || linea)}</span>
+      <span class="hr-precio">${esc(colones(precioFinal(p)))}</span>
+    </button>`;
+  }).join('');
+  riel.onclick = (ev) => { const b = ev.target.closest('[data-hr]'); if (b) verProducto(b.dataset.hr); };
+  return true;
+}
+
+function slugMarca(m){
+  return String(m || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+function pintarMarcasBloque(){
+  const bloque = $('#bloqueMarcas'), ul = $('#listaMarcas');
+  if (!bloque || !ul) return;
+  const cuenta = {};
+  PRODUCTOS.filter(p => estadoStock(p).hay && p.marca).forEach(p => { cuenta[p.marca] = (cuenta[p.marca] || 0) + 1; });
+  const marcas = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]);
+  if (!marcas.length){ bloque.classList.add('oculto'); return; }
+  ul.innerHTML = marcas.map(m => `<li><a href="/marcas/${esc(slugMarca(m))}">${esc(m)}</a></li>`).join('');
+  bloque.classList.remove('oculto');
+}
+
 function pintarHeroFotos(){
   const hero = $('#hero');
   const contenedor = $('#heroFotos');
+  pintarMarcasBloque();
+  const wa = $('#heroWhats');
+  if (wa) wa.href = enlaceWhatsApp('¡Hola! Quisiera información sobre los productos disponibles.');
+  if (pintarHeroRiel()) return;
   if (!hero || !contenedor) return;
 
   if (cicloHeroFotos){ clearInterval(cicloHeroFotos); cicloHeroFotos = null; }
@@ -3275,10 +3389,9 @@ function pintarFranja(){
     ...(CONFIG.ENVIO_GRATIS_ACTIVO ? ['Envío gratis a domicilio desde ' + colones(CONFIG.ENVIO_GRATIS_DESDE)] : []),
     'Al por mayor desde ' + CONFIG.MINIMO_SURTIDO + ' productos surtidos'
   ];
-  const grupo = (adorno) => '<div class="franja-grupo"' + (adorno ? ' aria-hidden="true"' : '') + '>' +
-    [0, 1, 2].map(v => mensajes.map(t =>
-      '<span' + ((adorno || v > 0) ? ' aria-hidden="true"' : '') + '>' + esc(t) + '</span>').join('')).join('') + '</div>';
-  pista.innerHTML = grupo(false) + grupo(true);
+  // 12/12/2026: cinta quieta, una sola vez y solo lo esencial (antes se movía y repetía).
+  const esenciales = mensajes.filter(t => !/^Al por mayor/.test(t));
+  pista.innerHTML = '<div class="franja-grupo">' + esenciales.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>';
 }
 
 function pintarEnvioGratis(){
