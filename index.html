@@ -244,14 +244,14 @@ header{
 .marca-sim{width:24px;height:auto;flex:0 0 auto;display:block}
 .marca-txt{display:block}
 .marca small{
-  display:block;font-family:"Poppins","Poppins Respaldo",system-ui,sans-serif;font-size:7.5px;font-weight:400;
-  letter-spacing:.5em;text-transform:uppercase;color:var(--tinta-3);margin-top:5px;
+  display:block;font-family:"Poppins","Poppins Respaldo",system-ui,sans-serif;font-size:10px;font-weight:400;
+  letter-spacing:.32em;text-transform:uppercase;color:var(--tinta-3);margin-top:5px;
 }
 .acciones-header{display:flex;align-items:center;gap:8px}
 .btn-carrito{
   display:flex;align-items:center;gap:8px;background:var(--cafe);color:#FFF;
   padding:12px 16px;border-radius:var(--radio-chico);
-  font-size:11.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;
+  font-size:12.5px;font-weight:500;letter-spacing:0;
   white-space:nowrap;transition:background .16s var(--curva), transform .13s var(--curva);
 }
 .btn-carrito svg{flex:0 0 auto;opacity:.9}
@@ -260,7 +260,7 @@ header{
 .btn-carrito .n{
   background:var(--coral);border-radius:var(--radio-chico);min-width:18px;height:17px;
   display:inline-flex;align-items:center;justify-content:center;
-  font-size:10.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:0 5px;
+  font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;padding:0 5px;
 }
 .btn-carrito:hover .n{background:rgba(255,255,255,.24)}
 .btn-carrito .n.pulso{animation:pulso .38s var(--curva)}
@@ -278,7 +278,7 @@ header{
 @media(max-width:420px){
   .barra{flex-wrap:wrap;row-gap:10px}
   .acciones-header{gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
-  .acciones-header .btn-carrito{padding:10px 11px;font-size:10px;gap:5px;letter-spacing:.04em}
+  .acciones-header .btn-carrito{padding:10px 11px;font-size:12px;gap:5px;letter-spacing:0}
   .acciones-header .btn-carrito svg{width:13px;height:13px}
 }
 /* Celulares de 360 px o menos (Galaxy A chicos, iPhone SE 1.ª gen.): ni achicado cabe la
@@ -303,7 +303,7 @@ header{
 .hero-confianza svg{flex:0 0 auto;color:var(--salvia-texto,#4F5630)}
 .barra-total{margin-left:auto;margin-right:12px;text-align:right;line-height:1.25}
 .barra-total .bt-monto{display:block;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--tinta)}
-.barra-total .bt-nota{display:block;font-size:11px;color:var(--salvia-texto,#4F5630);font-weight:500}
+.barra-total .bt-nota{display:block;font-size:12px;color:var(--salvia-texto,#4F5630);font-weight:500}
 .linea-confianza{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--tinta-2)}
 .nota-campo{display:block;margin-top:6px;font-size:12px;line-height:1.5;color:var(--tinta-3)}
 /* Barra del envío gratis: se llena a medida que el carrito se acerca al monto */
@@ -340,8 +340,8 @@ header{
 .menu-cerrar{width:40px;height:40px;margin-right:-10px;display:inline-flex;align-items:center;justify-content:center;color:var(--tinta-2)}
 .menu-grupo{margin:0 0 20px}
 .menu-rotulo{
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:10px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--tinta-3);margin:0 0 6px;
+  font-family:inherit;font-size:12px;letter-spacing:0;
+  color:var(--tinta-3);margin:0 0 6px;
 }
 .menu-item{
   display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
@@ -349,7 +349,7 @@ header{
   border-bottom:1px solid var(--linea-suave);text-decoration:none;background:none;
 }
 .menu-item:hover{color:var(--coral)}
-.menu-item small{font-size:11.5px;color:var(--salvia-texto,#4F5630);font-weight:500;white-space:nowrap}
+.menu-item small{font-size:12.5px;color:var(--salvia-texto,#4F5630);font-weight:500;white-space:nowrap}
 /* "Ver productos" del menú: se despliega con los tipos de producto */
 .menu-desplegable svg{flex:0 0 auto;transition:transform .15s var(--curva)}
 .menu-desplegable[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -361,7 +361,7 @@ header{
   border-bottom:1px solid var(--linea-suave);
 }
 .menu-sub-item:last-child{border-bottom:0}
-.menu-sub-item small{font-size:11.5px;color:var(--tinta-3);font-weight:400}
+.menu-sub-item small{font-size:12.5px;color:var(--tinta-3);font-weight:400}
 .menu-sub-item:hover{color:var(--coral)}
 .menu-pie{margin-top:auto;padding-top:16px;border-top:1px solid var(--linea);font-size:13px;color:var(--tinta-2);line-height:1.9}
 .menu-pie a{color:var(--tinta-2);text-decoration:none}
@@ -373,11 +373,11 @@ body.menu-abierto{overflow:hidden}
    cursor (así se puede leer) y queda quieta si la persona pidió menos movimiento. */
 .franja{
   background:var(--coral);color:#FFF;overflow:hidden;white-space:nowrap;
-  padding:9px 0;font-size:10.5px;font-weight:500;
-  letter-spacing:.11em;text-transform:uppercase;line-height:1.5;
+  padding:9px 0;font-size:12px;font-weight:500;
+  letter-spacing:0;line-height:1.5;
 }
 .franja-pista{display:flex;justify-content:center}
-.franja{background:var(--cafe);padding:8px 12px;font-size:11px}
+.franja{background:var(--cafe);padding:8px 12px;font-size:12px}
 .franja-grupo span:last-child::after{display:none}
 @media(max-width:420px){.franja-grupo span{padding:0 12px}}
 .franja:hover .franja-pista,.franja:active .franja-pista{animation-play-state:paused}
@@ -404,14 +404,14 @@ body.menu-abierto{overflow:hidden}
 }
 .hero-trust span{
   display:flex;align-items:center;gap:7px;
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:9.5px;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--tinta-3);
+  font-family:inherit;font-size:12px;letter-spacing:0;
+  color:var(--tinta-3);
 }
 .hero-trust span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--salvia);flex:0 0 auto}
 .hero-trust a{
   display:flex;align-items:center;gap:7px;
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:9.5px;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--coral);text-decoration:underline;
+  font-family:inherit;font-size:12px;letter-spacing:0;
+  color:var(--coral);text-decoration:underline;
   text-underline-offset:2px;text-decoration-color:color-mix(in srgb, var(--coral) 40%, transparent);
 }
 .hero-trust a:hover{text-decoration-color:var(--coral)}
@@ -441,8 +441,8 @@ body.menu-abierto{overflow:hidden}
    instante, mientras llega el catálogo y la foto que rota encima. Antes se veía un cuadro gris. */
 #heroFotos .hero-foto-marco{background-image:url(/portada.webp);background-repeat:no-repeat;background-position:center;background-size:auto calc(100% - 28px)}
 .hero-eyebrow{
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:10px;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--tinta-3);margin:0 0 14px;
+  font-family:inherit;font-size:12px;letter-spacing:0;
+  color:var(--tinta-3);margin:0 0 14px;
 }
 .hero h1{
   font-weight:500;font-size:22px;line-height:1.25;letter-spacing:-.02em;
@@ -473,10 +473,10 @@ body.menu-abierto{overflow:hidden}
 }
 .filtros::-webkit-scrollbar{display:none}
 .chip{
-  flex:0 0 auto;font-size:11.5px;font-weight:500;padding:13px 0;
+  flex:0 0 auto;font-size:12.5px;font-weight:500;padding:13px 0;
   background:none;border:0;border-bottom:1.5px solid transparent;
   color:var(--tinta-3);white-space:nowrap;
-  letter-spacing:.1em;text-transform:uppercase;margin-right:20px;
+  letter-spacing:0;margin-right:20px;
 }
 .chip:hover{color:var(--tinta)}
 .chip[aria-pressed="true"]{color:var(--tinta);border-bottom-color:var(--tinta)}
@@ -505,9 +505,9 @@ body.menu-abierto{overflow:hidden}
 }
 .btn-entrega-ya svg{flex:0 0 auto}
 .btn-entrega-ya .ey-txt{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0}
-.btn-entrega-ya .ey-t1{font-size:14px;font-weight:600;letter-spacing:.01em}
+.btn-entrega-ya .ey-t1{font-size:14px;font-weight:600;letter-spacing:0}
 .btn-entrega-ya .ey-t2{font-size:12px;font-weight:400;opacity:.85}
-.btn-entrega-ya .ey-n{flex:0 0 auto;font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:12px;font-weight:500;padding:4px 9px;border-radius:999px;border:1px solid currentColor}
+.btn-entrega-ya .ey-n{flex:0 0 auto;font-family:inherit;font-size:12px;font-weight:500;padding:4px 9px;border-radius:999px;border:1px solid currentColor}
 .btn-entrega-ya .ey-n:empty{display:none}
 .btn-entrega-ya:hover{background:var(--hueso)}
 .btn-entrega-ya[aria-pressed="true"]{background:var(--coral);color:#FFF}
@@ -518,7 +518,7 @@ body.menu-abierto{overflow:hidden}
   flex:1 1 130px;min-width:0;appearance:none;-webkit-appearance:none;
   border:1px solid var(--linea);border-radius:var(--radio-chico);
   background-color:var(--hueso);padding:9px 30px 9px 13px;
-  font-size:11.5px;font-weight:500;color:var(--tinta-2);
+  font-size:12.5px;font-weight:500;color:var(--tinta-2);
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B79C89' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 12px center;
   transition:border-color .16s var(--curva), color .16s var(--curva);
@@ -527,7 +527,7 @@ body.menu-abierto{overflow:hidden}
 .select-filtro:focus{border-color:var(--tinta)}
 .select-filtro.activo{border-color:var(--tinta);color:var(--tinta);background-color:var(--papel);font-weight:600}
 .btn-limpiar-filtros{
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  font-family:inherit;font-size:12px;letter-spacing:0;
   color:var(--coral);white-space:nowrap;padding:9px 2px;
 }
 .btn-limpiar-filtros:hover{text-decoration:underline}
@@ -566,7 +566,7 @@ body.menu-abierto{overflow:hidden}
    apaga con "reducir movimiento" (regla general al final del CSS). */
 .prod.por-ver{opacity:0;transform:translateY(18px)}
 .prod.por-ver.visible{opacity:1;transform:none;transition:opacity .55s var(--curva),transform .55s var(--curva);transition-delay:calc(var(--d,0) * 70ms)}
-.vuela{position:fixed;z-index:9999;pointer-events:none;border-radius:12px;object-fit:cover;box-shadow:0 10px 30px rgba(59,15,31,.25);
+.vuela{position:fixed;z-index:9999;pointer-events:none;border-radius:12px;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.18);
   transition:transform .62s cubic-bezier(.5,-.25,.65,1),opacity .62s ease-in}
 .btn-carrito.recibe{animation:recibe .5s var(--curva)}
 @keyframes recibe{0%{transform:scale(1)}30%{transform:scale(1.12) rotate(-4deg)}60%{transform:scale(.96) rotate(2deg)}100%{transform:none}}
@@ -595,8 +595,8 @@ body.menu-abierto{overflow:hidden}
 .sin-foto{
   width:100%;height:100%;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:9px;background:#F4EDE8;
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:10px;font-weight:400;
-  color:var(--tinta-3);letter-spacing:.16em;text-transform:uppercase;
+  font-family:inherit;font-size:12px;font-weight:400;
+  color:var(--tinta-3);letter-spacing:0;
   text-align:center;padding:12px;
 }
 .sin-foto svg{opacity:.32;flex:0 0 auto;color:var(--cafe)}
@@ -607,14 +607,14 @@ body.menu-abierto{overflow:hidden}
    etiqueta "POR ENCARGO" ya deja claro el estado sin necesidad de esto. */
 .prod-cuerpo{padding:12px 0 0;display:flex;flex-direction:column;flex:1;gap:1px}
 .prod-marca{
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:9.5px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--tinta-3);
+  font-family:inherit;font-size:12px;letter-spacing:0;
+  color:var(--tinta-3);
 }
 .prod-nombre{
   font-size:13px;font-weight:500;line-height:1.35;color:var(--tinta);
   margin:3px 0 2px;transition:color .16s var(--curva);
 }
-.prod-tono{font-size:11.5px;color:var(--tinta-3);margin-bottom:4px}
+.prod-tono{font-size:12.5px;color:var(--tinta-3);margin-bottom:4px}
 /* "N tonos disponibles" en la tarjeta: se ve clicable, invita a abrir la
    ficha de detalle en vez de listar todos los tonos ahí mismo (eso
    descuadraba la altura de las tarjetas vecinas). */
@@ -627,7 +627,7 @@ body.menu-abierto{overflow:hidden}
 /* Selector de tono — hoy solo vive en la ficha de detalle del producto */
 .tono-picker{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}
 .tono-pill{
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:9.5px;font-weight:400;letter-spacing:.02em;
+  font-family:inherit;font-size:12px;font-weight:400;letter-spacing:0;
   padding:5px 9px;border-radius:20px;border:1px solid var(--linea);background:var(--papel);
   color:var(--tinta-2);white-space:nowrap;
   transition:border-color .14s var(--curva), color .14s var(--curva);
@@ -646,7 +646,7 @@ body.menu-abierto{overflow:hidden}
 }
 .tono-sel-btn:hover{border-color:var(--tinta-3)}
 .tono-sel-actual{display:flex;flex-direction:column;flex:1;min-width:0}
-.tono-sel-actual small{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-3)}
+.tono-sel-actual small{font-size:12px;letter-spacing:0;color:var(--tinta-3)}
 .tono-sel-actual b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tono-sel-estado,.tono-sel-cant{font-size:12px;color:var(--tinta-3);white-space:nowrap}
 .tono-sel-estado.pocas,.tono-op em.pocas{color:var(--coral)}
@@ -678,24 +678,24 @@ body.menu-abierto{overflow:hidden}
 .prod-precio-antes{color:var(--tinta-3);text-decoration:line-through;font-weight:400;margin-right:6px}
 .prod-precio-ahora{color:var(--coral);font-weight:600}
 .tag-descuento{
-  display:inline-flex;align-items:center;font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:9.5px;font-weight:600;
-  letter-spacing:.06em;background:var(--coral);color:#FFF;padding:2px 6px;border-radius:3px;
+  display:inline-flex;align-items:center;font-family:inherit;font-size:12px;font-weight:600;
+  letter-spacing:0;background:var(--coral);color:#FFF;padding:2px 6px;border-radius:3px;
   margin-left:7px;vertical-align:middle;
 }
 /* Precio al por mayor: debajo del precio normal, en salvia para que se
    distinga del descuento (coral) sin competir con él. */
-.prod-mayoreo{font-size:11.5px;color:var(--salvia-texto);margin-top:3px;line-height:1.35;font-variant-numeric:tabular-nums}
+.prod-mayoreo{font-size:12.5px;color:var(--salvia-texto);margin-top:3px;line-height:1.35;font-variant-numeric:tabular-nums}
 .prod-mayoreo b{font-weight:600}
 .prod-mayoreo span{color:var(--tinta-3)}
 .prod-mayoreo .mayoreo-antes{color:var(--tinta-3);font-weight:400}
 .prod-mayoreo .tag-descuento{margin-left:4px;color:#FFF}
 .tag-mayoreo{
-  display:inline-flex;align-items:center;font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:9.5px;font-weight:600;
-  letter-spacing:.06em;background:var(--salvia);color:#FFF;padding:2px 6px;border-radius:3px;
+  display:inline-flex;align-items:center;font-family:inherit;font-size:12px;font-weight:600;
+  letter-spacing:0;background:var(--salvia);color:#FFF;padding:2px 6px;border-radius:3px;
   margin-left:7px;vertical-align:middle;
 }
 .lc-antes{color:var(--tinta-3);text-decoration:line-through;margin-left:6px}
-.lc-pista{font-size:11.5px;color:var(--salvia-texto);margin-top:3px;line-height:1.35}
+.lc-pista{font-size:12.5px;color:var(--salvia-texto);margin-top:3px;line-height:1.35}
 /* Aviso arriba del carrito / lista de encargos cuando ya aplica el mayoreo */
 .aviso-mayoreo{
   display:flex;gap:10px;align-items:flex-start;background:#EEF5EF;color:#24523A;
@@ -717,7 +717,7 @@ body.menu-abierto{overflow:hidden}
 .detalle-foto img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 .detalle-prod .prod-precio{font-size:16px;margin-top:6px}
 .detalle-medida{
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:10.5px;letter-spacing:.05em;
+  font-family:inherit;font-size:12px;letter-spacing:0;
   color:var(--tinta-3);margin:0 0 12px;
 }
 .detalle-descripcion{font-size:13.5px;line-height:1.65;color:var(--tinta-2);margin:0 0 20px}
@@ -726,8 +726,8 @@ body.menu-abierto{overflow:hidden}
 /* Etiqueta de stock: micro-rótulo en mono, no una píldora pastel */
 .etiqueta{
   display:inline-flex;align-items:center;gap:5px;width:fit-content;
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:9.5px;font-weight:400;
-  letter-spacing:.11em;text-transform:uppercase;margin:7px 0 10px;
+  font-family:inherit;font-size:12px;font-weight:400;
+  letter-spacing:0;margin:7px 0 10px;
 }
 .etiqueta::before{content:"";width:5px;height:5px;border-radius:50%;flex:0 0 auto}
 .e-ok{color:var(--tinta-3)}
@@ -759,7 +759,7 @@ body.menu-abierto{overflow:hidden}
 /* padding calculado para llegar a los 44px de área táctil mínima */
 .btn-agregar,.btn-avisar{
   width:100%;padding:14px 0;border-radius:var(--radio-chico);
-  font-size:10.5px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;
+  font-size:12px;font-weight:500;letter-spacing:0;
 }
 .btn-agregar{background:var(--tinta);color:#FFF}
 .btn-agregar:hover{background:var(--coral)}
@@ -814,7 +814,7 @@ body.menu-abierto{overflow:hidden}
   flex:1 1 150px;min-width:0;background:var(--coral);color:#FFF;
   border-radius:var(--radio-chico);
   padding:15px 16px;display:flex;align-items:center;gap:10px;
-  font-size:13px;font-weight:600;letter-spacing:.01em;
+  font-size:13px;font-weight:600;letter-spacing:0;
   transition:background .16s var(--curva), transform .13s var(--curva);
 }
 .barra-abajo .interior:hover{background:#BE3B4D}
@@ -822,8 +822,8 @@ body.menu-abierto{overflow:hidden}
 .barra-abajo .interior svg{flex:0 0 auto;opacity:.95}
 .barra-abajo .interior .textos{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;flex:1}
 .barra-abajo .interior .textos span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.barra-abajo .interior .etiqueta{font-size:10.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
-.barra-abajo .interior .monto{font-variant-numeric:tabular-nums;letter-spacing:.01em;font-size:14px;font-weight:600}
+.barra-abajo .interior .etiqueta{font-size:12px;font-weight:500;letter-spacing:0;opacity:.85}
+.barra-abajo .interior .monto{font-variant-numeric:tabular-nums;letter-spacing:0;font-size:14px;font-weight:600}
 .barra-abajo .interior .flecha{margin-left:auto;flex:0 0 auto;opacity:.8}
 .barra-abajo .interior.pulso-cuenta{animation:pulso .38s var(--curva)}
 /* Encargos es la acción secundaria, igual que en el header — mismo tamaño
@@ -863,7 +863,7 @@ body.menu-abierto{overflow:hidden}
   padding:20px 22px 16px;border-bottom:1px solid var(--linea);
 }
 .hoja-barra h2{
-  font-weight:500;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+  font-weight:500;font-size:12.5px;letter-spacing:0;
   margin:0;color:var(--tinta);
 }
 .cerrar{
@@ -880,7 +880,7 @@ body.menu-abierto{overflow:hidden}
 }
 .linea-carrito .mini{width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--linea-suave)}
 .linea-carrito .mini img{width:100%;height:100%;object-fit:cover}
-.linea-carrito .mini .sin-foto{font-size:11px}
+.linea-carrito .mini .sin-foto{font-size:12px}
 .lc-nombre{font-size:13px;font-weight:500;color:var(--tinta);line-height:1.35}
 .lc-precio{font-size:12.5px;color:var(--tinta-2);font-variant-numeric:tabular-nums;margin-top:2px}
 /* Fila del carrito de encargo: sin foto ni precio, solo el texto libre
@@ -896,7 +896,7 @@ body.menu-abierto{overflow:hidden}
 .linea-encargo .le-cant .paso-cant{margin:0;padding:1px;gap:4px;border-color:#CFCAC3}
 .linea-encargo .le-cant .paso-cant button{width:30px;height:28px;font-size:14px}
 .linea-encargo .le-cant .paso-cant span{min-width:18px;text-align:center}
-.lc-quitar{font-size:11.5px;color:var(--coral);text-decoration:underline;margin-top:3px}
+.lc-quitar{font-size:12.5px;color:var(--coral);text-decoration:underline;margin-top:3px}
 .lc-total{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 
 /* ── arma tu caja ───────────────────── */
@@ -913,12 +913,12 @@ body.menu-abierto{overflow:hidden}
   font-size:13.5px;color:var(--tinta);min-width:0;
 }
 .elegir-marca span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.elegir-marca small{flex:0 0 auto;font-size:11.5px;color:var(--tinta-3)}
+.elegir-marca small{flex:0 0 auto;font-size:12.5px;color:var(--tinta-3)}
 .elegir-marca:hover{border-color:var(--tinta-3)}
 .hero-caja{
   margin-top:20px;display:inline-flex;align-items:center;gap:9px;
   padding:14px 20px;border-radius:var(--radio-chico);background:var(--tinta);color:#FFF;
-  font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  font-size:12px;font-weight:500;letter-spacing:0;
   transition:background .16s var(--curva), transform .13s var(--curva);
 }
 .hero-caja:hover{background:var(--coral)}
@@ -935,7 +935,7 @@ body.menu-abierto{overflow:hidden}
 .hero-caja-link:hover{background:none;color:var(--coral)}
 #explorar{scroll-margin-top:76px}
 .hero-caja:active{transform:scale(.97)}
-.hero-caja-nota{display:block;margin-top:9px;font-size:11.5px;color:var(--tinta-3);line-height:1.5}
+.hero-caja-nota{display:block;margin-top:9px;font-size:12.5px;color:var(--tinta-3);line-height:1.5}
 #mistDesde:empty{min-height:17.25px}
 .cj-intro{font-size:12.5px;line-height:1.55;color:var(--tinta-2);margin:0 0 10px}
 .cj-intro b{color:var(--tinta);font-weight:600}
@@ -952,8 +952,8 @@ body.menu-abierto{overflow:hidden}
 }
 .cj-filtros input:focus{border-color:var(--tinta)}
 .cj-marcas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-.cj-chip{font-size:11.5px;font-weight:500;color:var(--tinta-2);background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio-chico);padding:7px 10px;line-height:1.2}
-.cj-chip small{color:var(--tinta-3);font-size:10.5px;margin-left:2px}
+.cj-chip{font-size:12.5px;font-weight:500;color:var(--tinta-2);background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio-chico);padding:7px 10px;line-height:1.2}
+.cj-chip small{color:var(--tinta-3);font-size:12px;margin-left:2px}
 .cj-chip:hover{border-color:var(--tinta-3)}
 .cj-chip[aria-pressed="true"]{background:var(--tinta);color:#FFF;border-color:var(--tinta)}
 .cj-chip[aria-pressed="true"] small{color:#DDD}
@@ -970,7 +970,7 @@ body.menu-abierto{overflow:hidden}
 .cj-solo:has(input:checked){border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
 .cj-solo input{margin:2px 0 0;accent-color:var(--coral);width:16px;height:16px;flex:0 0 auto}
 .cj-solo b{display:block;font-size:13px;font-weight:500;color:var(--tinta)}
-.cj-solo small{display:block;font-size:11.5px;line-height:1.45;color:var(--tinta-3);margin-top:2px}
+.cj-solo small{display:block;font-size:12.5px;line-height:1.45;color:var(--tinta-3);margin-top:2px}
 .cj-fam{border-bottom:1px solid var(--linea-suave)}
 .cj-cab{
   display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;
@@ -978,32 +978,32 @@ body.menu-abierto{overflow:hidden}
 }
 .cj-cab .mini{width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--linea-suave)}
 .cj-cab .mini img{width:100%;height:100%;object-fit:cover}
-.cj-cab .mini .sin-foto{font-size:11px}
+.cj-cab .mini .sin-foto{font-size:12px}
 .cj-info{min-width:0}
-.cj-sub{font-size:11.5px;color:var(--tinta-3);margin-top:1px}
+.cj-sub{font-size:12.5px;color:var(--tinta-3);margin-top:1px}
 .cj-precio{font-size:12px;color:var(--tinta);font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;transform-origin:left center}
 .cj-precio.may{color:var(--salvia-texto)}
-.cj-gana{font-size:11px;color:var(--salvia-texto);margin-top:1px;line-height:1.35}
+.cj-gana{font-size:12px;color:var(--salvia-texto);margin-top:1px;line-height:1.35}
 .cj-precio.pup{animation:pup .5s var(--curva)}
 @keyframes pup{0%{transform:scale(1)}35%{transform:scale(1.18)}100%{transform:scale(1)}}
 .cj-info .etiqueta{margin:5px 0 0}
 .cj-der{display:flex;align-items:center;gap:8px}
 .cj-cuenta{
   display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 6px;
-  border-radius:var(--radio-chico);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:#FFF;
+  border-radius:var(--radio-chico);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:#FFF;
 }
 .cj-lista{background:var(--salvia)}
 .cj-falta{background:var(--coral)}
 .cj-flecha{font-size:17px;color:var(--tinta-3);width:16px;text-align:center;line-height:1}
 .cj-tonos{padding:0 0 12px}
-.cj-pista{font-size:11.5px;color:var(--coral);line-height:1.4;margin:0 0 6px}
+.cj-pista{font-size:12.5px;color:var(--coral);line-height:1.4;margin:0 0 6px}
 .cj-tono{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:8px 0;border-top:1px solid var(--linea-suave);
 }
 .cj-tono-txt{min-width:0}
 .cj-tono-nombre{font-size:13px;color:var(--tinta);line-height:1.35}
-.cj-ya,.cj-enc,.cj-parcial{display:block;font-size:11px;margin-top:1px}
+.cj-ya,.cj-enc,.cj-parcial{display:block;font-size:12px;margin-top:1px}
 .cj-ya{color:var(--tinta-3)}
 .cj-enc,.cj-parcial{color:var(--coral)}
 .cj-tono .paso-cant{padding:1px;gap:2px;border-color:#CFCAC3;flex:0 0 auto}
@@ -1045,7 +1045,7 @@ body.menu-abierto{overflow:hidden}
 .quienes p{margin:0 0 12px;max-width:62ch;color:var(--tinta-2);font-size:15px;line-height:1.65}
 .quienes .q-puntos{display:flex;flex-wrap:wrap;gap:8px 10px;margin:18px 0 20px;padding:0;list-style:none}
 .quienes .q-puntos li{
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  font-family:inherit;font-size:12px;letter-spacing:0;
   color:var(--tinta-2);border:1px solid var(--linea);padding:7px 11px;
 }
 .envio-gratis{color:var(--salvia-texto,#4F5630);font-weight:500}
@@ -1053,8 +1053,8 @@ body.menu-abierto{overflow:hidden}
 /* ── formulario ─────────────────────── */
 .grupo{margin-bottom:18px}
 .grupo > legend, .rotulo{
-  font-size:10.5px;font-weight:500;color:var(--tinta-3);margin:0 0 11px;padding:0;display:block;
-  letter-spacing:.14em;text-transform:uppercase;
+  font-size:12px;font-weight:500;color:var(--tinta-3);margin:0 0 11px;padding:0;display:block;
+  letter-spacing:0;
 }
 fieldset{border:0;padding:0;margin:0 0 18px}
 .opcion{
@@ -1068,7 +1068,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 .opcion input{margin:2px 0 0;accent-color:var(--coral);width:16px;height:16px;flex:0 0 auto}
 .opcion .txt{flex:1;min-width:0}
 .opcion .t1{font-size:13.5px;font-weight:500;color:var(--tinta);line-height:1.35}
-.opcion .t2{font-size:11.5px;color:var(--tinta-3);line-height:1.45;margin-top:3px}
+.opcion .t2{font-size:12.5px;color:var(--tinta-3);line-height:1.45;margin-top:3px}
 .opcion .pr{font-size:13px;font-weight:500;color:var(--tinta);white-space:nowrap;font-variant-numeric:tabular-nums}
 /* 05/12/2026: envío a domicilio es LA opción; retiro y repartidor propio quedan detrás de un enlace chico */
 .ver-otras{display:block;margin:10px auto 0;padding:4px 0;background:none;border:0;font:inherit;font-size:12px;color:var(--tinta-3);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
@@ -1080,10 +1080,10 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 .campo{display:flex;flex-direction:column;gap:5px}
 .campo.ancho{grid-column:1/-1}
 .campo label{
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:10px;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--tinta-2);
+  font-family:inherit;font-size:12px;letter-spacing:0;
+  color:var(--tinta-2);
 }
-.campo label .op{color:var(--tinta-3);text-transform:none;letter-spacing:0;font-family:"Poppins","Poppins Respaldo",sans-serif;font-size:10.5px}
+.campo label .op{color:var(--tinta-3);text-transform:none;letter-spacing:0;font-family:"Poppins","Poppins Respaldo",sans-serif;font-size:12px}
 .campo input,.campo select,.campo textarea{
   width:100%;padding:12px 13px;border-radius:var(--radio-chico);border:1px solid var(--linea);
   background:var(--papel);font-weight:300;transition:border-color .16s var(--curva);
@@ -1091,7 +1091,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 .campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--tinta)}
 .campo textarea{resize:vertical;min-height:66px;line-height:1.5}
 .campo select{appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B79C89' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}
-.campo .error{font-size:11.5px;color:var(--coral);font-weight:500}
+.campo .error{font-size:12.5px;color:var(--coral);font-weight:500}
 .campo input[aria-invalid="true"],.campo select[aria-invalid="true"],.campo textarea[aria-invalid="true"]{border-color:var(--coral)}
 
 .resumen{border-top:1px dashed var(--linea);margin-top:18px;padding-top:14px}
@@ -1110,7 +1110,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 .aviso.error{background:#FBE3E6;border-left-color:#A5323F;color:#5a1d24}
 .aviso.ok{background:#EEF0E2;border-left-color:var(--salvia)}
 .wa-dos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.wa-dos .btn-grande{font-size:12px;letter-spacing:.04em}
+.wa-dos .btn-grande{font-size:12px;letter-spacing:0}
 
 /* ── SINPE en la pantalla de confirmación ──── */
 .sinpe-caja{
@@ -1118,7 +1118,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
   padding:16px 16px 14px;margin-top:18px;
 }
 .sinpe-titulo{
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  font-family:inherit;font-size:12px;letter-spacing:0;
   color:var(--tinta-3);margin:0 0 12px;
 }
 .sinpe-fila{
@@ -1132,28 +1132,28 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 .sinpe-nombre{font-size:12.5px;color:var(--tinta-2)}
 .sinpe-numero{
   font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:16px;font-weight:500;color:var(--tinta);
-  letter-spacing:.02em;margin-top:1px;
+  letter-spacing:0;margin-top:1px;
 }
 .sinpe-copiar{
-  flex:0 0 auto;font-size:11px;font-weight:500;letter-spacing:.04em;
+  flex:0 0 auto;font-size:12px;font-weight:500;letter-spacing:0;
   padding:9px 14px;border-radius:var(--radio-chico);border:1px solid var(--tinta);
   color:var(--tinta);white-space:nowrap;min-width:74px;
   transition:background .16s var(--curva), color .16s var(--curva);
 }
 .sinpe-copiar:hover{background:var(--tinta);color:#FFF}
-.sinpe-nota{font-size:11.5px;color:var(--tinta-3);line-height:1.5;margin:12px 0 0}
-.nota-datos{font-size:11px;color:var(--tinta-3);line-height:1.5;margin:14px 0 0;text-align:center}
+.sinpe-nota{font-size:12.5px;color:var(--tinta-3);line-height:1.5;margin:12px 0 0}
+.nota-datos{font-size:12px;color:var(--tinta-3);line-height:1.5;margin:14px 0 0;text-align:center}
 
 .btn-grande{
   width:100%;padding:17px 0;border-radius:var(--radio-chico);background:var(--tinta);color:#FFF;
-  font-size:11.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;margin-top:18px;
+  font-size:12.5px;font-weight:500;letter-spacing:0;margin-top:18px;
 }
 .btn-grande:hover{background:var(--coral)}
 .btn-grande:disabled{opacity:.4;cursor:not-allowed}
 .btn-suave{
   width:100%;padding:15px 0;border-radius:var(--radio-chico);background:none;
   border:1px solid var(--linea);color:var(--tinta-2);
-  font-size:11.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;margin-top:9px;
+  font-size:12.5px;font-weight:500;letter-spacing:0;margin-top:9px;
 }
 .btn-suave:hover{border-color:var(--tinta);color:var(--tinta)}
 
@@ -1164,12 +1164,12 @@ fieldset{border:0;padding:0;margin:0 0 18px}
   display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
 }
 .listo h3{font-size:20px;font-weight:500;letter-spacing:-.02em;margin:0 0 6px;color:var(--tinta)}
-.listo .num{font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:11px;letter-spacing:.1em;color:var(--tinta-3);margin-bottom:26px}
+.listo .num{font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:12px;letter-spacing:0;color:var(--tinta-3);margin-bottom:26px}
 .pasos{text-align:left;display:flex;flex-direction:column;gap:14px;margin-bottom:6px}
 .paso{display:flex;gap:12px;align-items:flex-start}
 .paso i{
   flex:0 0 21px;height:21px;border-radius:50%;background:var(--tinta);color:#FFF;
-  font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:10px;font-weight:400;font-style:normal;
+  font-family:inherit;font-size:12px;font-weight:400;font-style:normal;
   display:flex;align-items:center;justify-content:center;margin-top:2px;
 }
 .paso p{margin:0;font-size:13px;line-height:1.55;color:var(--tinta-2)}
@@ -1178,7 +1178,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 /* ── pie / políticas ────────────────── */
 footer{border-top:1px solid var(--linea);margin-top:44px;padding:38px 0 20px}
 footer h2{
-  font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  font-size:12px;font-weight:500;letter-spacing:0;
   color:var(--tinta-3);margin:0 0 18px;
 }
 details{border-bottom:1px solid var(--linea-suave)}
@@ -1203,7 +1203,7 @@ details[open] summary::after{content:"−"}
   text-align:center;padding:34px 0 12px;margin-top:26px;border-top:1px solid var(--linea);
 }
 .pie-final .nom{font-family:"Poppins","Poppins Respaldo",system-ui,sans-serif;font-size:16px;font-weight:600;color:var(--cafe);margin-bottom:10px}
-.pie-final .dat{font-family:"DM Mono","DM Mono Respaldo",monospace;font-size:10.5px;color:var(--tinta-3);line-height:2.1;letter-spacing:.08em}
+.pie-final .dat{font-family:inherit;font-size:12px;color:var(--tinta-3);line-height:2.1;letter-spacing:0}
 .pie-final a{color:var(--tinta-2);text-decoration:none;border-bottom:1px solid var(--linea)}
 .pie-final a:hover{color:var(--coral);border-bottom-color:var(--coral)}
 
@@ -1224,7 +1224,7 @@ details[open] summary::after{content:"−"}
 .banda-demo{
   background:var(--hueso);color:var(--tinta-2);text-align:center;
   border-bottom:1px solid var(--linea);
-  padding:8px 16px;font-size:12px;font-weight:400;line-height:1.5;letter-spacing:.01em;
+  padding:8px 16px;font-size:12px;font-weight:400;line-height:1.5;letter-spacing:0;
 }
 .banda-demo::before{
   content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
@@ -1233,13 +1233,13 @@ details[open] summary::after{content:"−"}
 .brindis{
   position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);
   background:var(--tinta);color:#FFF;padding:12px 20px;border-radius:var(--radio-chico);
-  font-size:11.5px;font-weight:500;letter-spacing:.06em;z-index:var(--z-brindis);
+  font-size:12.5px;font-weight:500;letter-spacing:0;z-index:var(--z-brindis);
   opacity:0;transition:opacity .22s var(--curva),transform .22s var(--curva);
   pointer-events:none;white-space:nowrap;
   max-width:calc(100vw - 36px);overflow:hidden;text-overflow:ellipsis;
 }
 .brindis.ver{opacity:1;transform:translateX(-50%) translateY(0)}
-.brindis.largo{white-space:normal;width:calc(100vw - 36px);max-width:420px;text-align:center;line-height:1.45;letter-spacing:.02em}
+.brindis.largo{white-space:normal;width:calc(100vw - 36px);max-width:420px;text-align:center;line-height:1.45;letter-spacing:0}
 
 /* ── Celular: letra legible y botones fáciles de tocar (12/10/2026) ─────────
    Textos de lectura de al menos 12,5 px y todo lo que se toca de ~44 px de alto
@@ -1248,20 +1248,20 @@ details[open] summary::after{content:"−"}
 .cj-pista,.cj-ya,.cj-enc,.cj-parcial,.opcion .t2,.campo .error,.sinpe-nota,.nota-datos,.menu-item small,
 .menu-sub-item small,.elegir-marca small,.barra-total .bt-nota,.tono-sel-actual small,.campo label .op,
 .linea-carrito .mini .sin-foto,.cj-cab .mini .sin-foto,.lc-quitar{font-size:12.5px}
-.campo label{font-size:11px}
-.hero-trust span{font-size:11px}
+.campo label{font-size:12px}
+.hero-trust span{font-size:12px}
 @media (max-width:759px){
   .btn-carrito{min-height:44px}
-  .acciones-header .btn-carrito{font-size:10.5px}
-  .btn-carrito .n{height:19px;font-size:11px}
+  .acciones-header .btn-carrito{font-size:12px}
+  .btn-carrito .n{height:19px;font-size:12px}
   .chip{padding:15px 0}
   .atajo-precio{min-height:44px;display:inline-flex;align-items:center}
   .select-filtro{min-height:44px;font-size:12.5px}
-  .hero-trust a{font-size:11.5px;padding:14px 6px;margin:-14px -6px}
+  .hero-trust a{font-size:12.5px;padding:14px 6px;margin:-14px -6px}
   .lc-quitar{display:inline-block;padding:10px 6px;margin:-7px -6px 0 -6px}
   /* enlaces de pie y del menú: área de toque de 44 px sin mover el diseño */
   .menu-pie a,.pie-final .dat a,.pie-final .leg a{display:inline-block;padding:13px 6px;margin:-13px -6px}
-  .franja-grupo span{font-size:11.5px}
+  .franja-grupo span{font-size:12.5px}
 }
 
 /* ── Botón flotante «Contáctanos» (WhatsApp con Anyelo o Belén) ─────────────── */
@@ -1269,7 +1269,7 @@ details[open] summary::after{content:"−"}
   position:fixed;right:14px;bottom:18px;z-index:var(--z-flotante);
   display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px 0 12px;
   background:var(--cafe);color:#FFF;border-radius:999px;
-  font-size:12px;font-weight:600;letter-spacing:.04em;
+  font-size:12px;font-weight:600;letter-spacing:0;
   box-shadow:0 8px 22px rgba(30,16,8,.28);
   transition:bottom .22s var(--curva), background .16s var(--curva), transform .13s var(--curva);
 }
@@ -1316,7 +1316,7 @@ body:has(#velo:not(.oculto)) .aviso-cookies{display:none}
 .cm-tabla th:first-child,.cm-tabla td:first-child{text-align:left}
 .cm-tabla td{padding:9px 4px;border-top:1px solid var(--linea-suave);text-align:right;font-weight:600;white-space:nowrap}
 .cm-tabla td:first-child{white-space:normal;font-weight:600}
-.cm-tabla td small{display:block;font-weight:400;font-size:11.5px;color:var(--tinta-3)}
+.cm-tabla td small{display:block;font-weight:400;font-size:12.5px;color:var(--tinta-3)}
 .outlet-galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
 .outlet-galeria img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
 .outlet-ref{font-size:12px;color:var(--tinta-3);margin:0 0 10px}
@@ -1334,9 +1334,9 @@ body:has(#velo:not(.oculto)) .aviso-cookies{display:none}
 .hero h1 em::after{display:none}
 .hero p{font-size:16px;line-height:1.55;max-width:38ch;color:var(--tinta-2)}
 .hero-acciones{display:flex;flex-direction:column;gap:12px;margin:24px 0 0;max-width:420px}
-.hero-acciones .hero-caja{margin:0;text-align:center;padding:16px 20px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.hero-acciones .hero-caja{margin:0;text-align:center;padding:16px 20px;font-size:13px;letter-spacing:0;}
 .hero-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border:1.5px solid var(--cafe);
-  color:var(--cafe);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-radius:10px}
+  color:var(--cafe);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:0;border-radius:10px}
 .hero-wa:hover{background:var(--cafe);color:#fff}
 @media(min-width:640px){.hero-acciones{flex-direction:row}.hero-acciones>*{flex:1}}
 .hero-riel-cab{display:flex;align-items:baseline;justify-content:space-between;margin:40px 0 14px}
@@ -1350,7 +1350,7 @@ body:has(#velo:not(.oculto)) .aviso-cookies{display:none}
 .hr-foto img{width:80%;height:80%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s var(--curva)}
 .hr-item:hover .hr-foto img{transform:scale(1.05)}
 .hr-item:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:12px}
-.hr-marca{display:block;margin:10px 0 2px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);font-weight:600}
+.hr-marca{display:block;margin:10px 0 2px;font-size:12px;letter-spacing:0;color:var(--coral);font-weight:600}
 .hr-nombre{display:block;font-size:14px;line-height:1.3;color:var(--tinta);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hr-precio{display:block;margin-top:4px;font-weight:600;font-size:15px;color:var(--cafe);font-variant-numeric:tabular-nums}
 @media(min-width:760px){.hr-item{flex-basis:190px}.hero-riel{margin:0;padding:0 0 18px}}
@@ -1609,7 +1609,7 @@ try { if (localStorage.getItem('avl_cookies') === 'si') cargarPixel(); } catch(e
         Calle Blancos, San José
       </div>
       <div class="leg" style="margin-top:20px;font-size:12px;color:var(--tinta-3)">
-        <a href="/marcas">Marcas</a> · <a href="/preguntas">Preguntas frecuentes</a> · <a href="politicas.html">Términos y privacidad</a> · <a href="#" id="abrirCookies">Preferencias de cookies</a>
+        <a href="/marcas">Marcas</a>&nbsp;&nbsp;<a href="/preguntas">Preguntas frecuentes</a>&nbsp;&nbsp;<a href="politicas.html">Términos y privacidad</a>&nbsp;&nbsp;<a href="#" id="abrirCookies">Preferencias de cookies</a>
       </div>
     </div>
   </div>
@@ -1794,7 +1794,7 @@ function mayoreoHtml(p, conTonos){
   const antes = pct > 0 && Number(p.precioMayoristaBase) > Number(p.precioMayorista)
     ? `<s class="mayoreo-antes">${colones(p.precioMayoristaBase)}</s> ` : '';
   const tag = antes ? ` <span class="tag-descuento">-${pct}%</span>` : '';
-  return `<div class="prod-mayoreo">Al por mayor ${antes}<b>${colones(p.precioMayorista)}</b>${tag} c/u desde ${CONFIG.MINIMO_MAYOREO} iguales o ${CONFIG.MINIMO_SURTIDO} productos surtidos${conTonos ? ' <span>· puedes combinar tonos</span>' : ''}</div>`;
+  return `<div class="prod-mayoreo">Al por mayor ${antes}<b>${colones(p.precioMayorista)}</b>${tag} c/u</div>`;
 }
 
 // "7166-3526" — para los textos de "te escribimos desde…"
@@ -1915,7 +1915,7 @@ function estadoStock(p){
   // 08/12/2026: si viene en una «Compra en camino» del panel, «Disponible pronto» en vez de «Agotado»
   if (s <= 0 && Number(p.pronto) === 1) return { clase:'e-pronto', texto:'Disponible pronto', hay:false };
   if (!esEncargo && s <= 0) return { clase:'e-agotado', texto:'Agotado', hay:false };
-  if (esEncargo || s <= 0) return { clase:'e-encargo', texto:'Por encargo · ' + CONFIG.ENCARGO_DIAS_MIN + '-' + CONFIG.ENCARGO_DIAS_MAX + ' días', hay:false };
+  if (esEncargo || s <= 0) return { clase:'e-encargo', texto:'Por encargo, ' + CONFIG.ENCARGO_DIAS_MIN + '-' + CONFIG.ENCARGO_DIAS_MAX + ' días', hay:false };
   // Escasez honesta: el número real de unidades libres (el servidor ya descontó lo apartado)
   if (s <= CONFIG.POCAS_UNIDADES) return { clase:'e-pocas', texto: s === 1 ? 'Última unidad' : 'Quedan ' + s, hay:true };
   return { clase:'e-ok', texto:'Entrega inmediata', hay:true };
@@ -1936,7 +1936,7 @@ function estadoStockTarjeta(p, grupo){
   if (grupo.variantes.length < 2 || est.clase !== 'e-pocas' || !p.tono) return est;
   const conStock = grupo.variantes.filter(v => estadoStock(v).hay);
   const total = conStock.reduce((s, v) => s + (Number(v.stock) || 0), 0);
-  const texto = est.texto + ' en tono ' + p.tono + (conStock.length > 1 ? ' · ' + total + ' en total' : '');
+  const texto = est.texto + ' en tono ' + p.tono + (conStock.length > 1 ? ' (' + total + ' en total)' : '');
   return Object.assign({}, est, { texto });
 }
 
@@ -2767,7 +2767,7 @@ function htmlDetalleProducto(p){
           const sinStock = !estadoStock(v).hay;
           return `<button type="button" class="tono-pill${sinStock ? ' sin-stock' : ''}"
                     aria-pressed="${activo}" data-tono-grupo="${esc(grupo.clave)}" data-tono-id="${esc(v.id)}">
-                    ${esc(v.tono || 'Único')}${sinStock ? ' · por encargo' : ''}
+                    ${esc(v.tono || 'Único')}${sinStock ? ', por encargo' : ''}
                   </button>`;
         }).join('')}
       </div>`
@@ -3023,14 +3023,14 @@ function actualizarBarra(){
 
   btnCaja.classList.toggle('oculto', !nCaja);
   if (nCaja){
-    $('#barraCajaTexto').textContent = `Tu caja · ${nCaja}`;
+    $('#barraCajaTexto').textContent = `Tu caja (${nCaja})`;
     $('#barraCajaTotal').textContent = colones(totalCaja());
     if (nCaja > ultimoCajaBarra) pulsarBoton(btnCaja);
   }
 
   btnCar.classList.toggle('oculto', !u);
   if (u){
-    $('#barraTexto').textContent = `Carrito · ${u} ${u === 1 ? 'producto' : 'productos'}`;
+    $('#barraTexto').textContent = `Carrito: ${u} ${u === 1 ? 'producto' : 'productos'}`;
     $('#barraTotal').textContent = colones(subtotal());
     if (u > ultimoUnidadesBarra) pulsarBoton(btnCar);
   }
@@ -3306,7 +3306,7 @@ function filaEnvioCarrito(){
   const envio = gratis ? 0 : CONFIG.ENVIO_GAM;
   const nota = gratis
     ? 'A todo el país'
-    : (CONFIG.ENVIO_FUERA === CONFIG.ENVIO_GAM ? 'A todo el país · retiro en nuestro punto gratis' : `Dentro del GAM · fuera del GAM ${colones(CONFIG.ENVIO_FUERA)} · retiro en nuestro punto gratis`);
+    : (CONFIG.ENVIO_FUERA === CONFIG.ENVIO_GAM ? 'A todo el país, o retiro gratis en nuestro punto' : `Dentro del GAM; fuera del GAM ${colones(CONFIG.ENVIO_FUERA)} · retiro en nuestro punto gratis`);
   let filas = `<div class="r-fila"><span>Envío a domicilio</span>${gratis ? '<span class="envio-gratis">Gratis</span>' : `<span>${colones(envio)}</span>`}</div>
     <div class="r-nota">${nota}</div>
     <div class="r-fila grande"><span>Total con envío</span><span>${colones(sub + envio)}</span></div>`;
@@ -3563,11 +3563,11 @@ function envioActual(){
   }
   const dentro = GAM.has(canton);
   if (envioGratisAplica()) {
-    return { modo, monto:0, etiqueta: dentro ? 'Envío · dentro del GAM' : 'Envío · fuera del GAM', texto:'Gratis', dentroGAM: dentro, gratis:true };
+    return { modo, monto:0, etiqueta: dentro ? 'Envío dentro del GAM' : 'Envío fuera del GAM', texto:'Gratis', dentroGAM: dentro, gratis:true };
   }
   return {
     modo, monto: dentro ? CONFIG.ENVIO_GAM : CONFIG.ENVIO_FUERA,
-    etiqueta: dentro ? 'Envío · dentro del GAM' : 'Envío · fuera del GAM',
+    etiqueta: dentro ? 'Envío dentro del GAM' : 'Envío fuera del GAM',
     texto: colones(dentro ? CONFIG.ENVIO_GAM : CONFIG.ENVIO_FUERA),
     dentroGAM: dentro
   };
@@ -3587,8 +3587,8 @@ function refrescarTotales(){
   const prC = $('#prCorreos'); if (prC) prC.textContent = gratisYa ? 'Gratis' : colones(CONFIG.ENVIO_GAM);
   const t2C = $('#t2Correos');
   if (t2C) t2C.textContent = 'Entrega de 2 a 3 días hábiles, con número de guía' +
-    (gratisYa ? ' · envío gratis por tu compra'
-      : (CONFIG.ENVIO_GRATIS_ACTIVO && sinMayoreoNiCajas() ? ` · gratis desde ${colones(CONFIG.ENVIO_GRATIS_DESDE)}` : ''));
+    (gratisYa ? ', envío gratis por tu compra'
+      : (CONFIG.ENVIO_GRATIS_ACTIVO && sinMayoreoNiCajas() ? `, gratis desde ${colones(CONFIG.ENVIO_GRATIS_DESDE)}` : ''));
   $('#montoTotal').textContent    = colones(subtotalPedido() + (e.indefinido ? 0 : e.monto));
   // Solo Correos necesita dirección en la página — el repartidor propio se coordina
   // aparte por WhatsApp (le preguntamos ahí si lo pide ella o lo pedimos
@@ -3710,8 +3710,8 @@ function armarPedido(){
     entrega: e.modo,
     entregaTexto: e.modo === 'retiro' ? 'Retiro en el punto'
                 : e.modo === 'expres' ? 'Repartidor propio (lo paga la clienta)'
-                : e.modo === 'contra_entrega' ? 'Contra entrega · pago al recibir (incluye 3 %)'
-                : (e.dentroGAM ? 'Envío · dentro del GAM' : 'Envío · fuera del GAM'),
+                : e.modo === 'contra_entrega' ? 'Contra entrega: pagas al recibir (incluye 3 %)'
+                : (e.dentroGAM ? 'Envío dentro del GAM' : 'Envío fuera del GAM'),
     nombre:    $('#nombre').value.trim(),
     telefono:  telefonoLimpio($('#telefono').value),
     provincia: ['correos','contra_entrega'].includes(e.modo) ? ($('#provincia')?.value || '') : '',
@@ -3914,7 +3914,7 @@ function verConfirmacion(numero, pedido){
         <p class="sinpe-titulo">Paga por SINPE Móvil</p>
         <div class="sinpe-fila"><div><div class="sinpe-nombre">Monto</div><div class="sinpe-numero">${colones(pedido.total)}</div></div>
           <button type="button" class="sinpe-copiar" data-copiar="${esc(String(pedido.total))}">Copiar</button></div>
-        <div class="sinpe-fila"><div><div class="sinpe-nombre">Número · a nombre de ${esc(sinpe.nombre)}</div><div class="sinpe-numero">${esc(sinpe.numero)}</div></div>
+        <div class="sinpe-fila"><div><div class="sinpe-nombre">Número a nombre de ${esc(sinpe.nombre)}</div><div class="sinpe-numero">${esc(sinpe.numero)}</div></div>
           <button type="button" class="sinpe-copiar" data-copiar="${esc(sinpe.numero)}">Copiar</button></div>
         <div class="sinpe-fila"><div><div class="sinpe-nombre">En la descripción del SINPE escribe</div><div class="sinpe-numero">${esc(detalleSinpe)}</div></div>
           <button type="button" class="sinpe-copiar" data-copiar="${esc(detalleSinpe)}">Copiar</button></div>
@@ -3962,7 +3962,7 @@ ${cajaSinpe}
       ${pagoDirecto ? `<p class="enlace-wa">¿Alguna duda? <a href="https://wa.me/${esc(CONFIG.WHATSAPP)}?text=${texto}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><br>Atendemos de ${esc(CONFIG.HORA_ATENCION)}; si es fuera de ese horario, te respondemos apenas estemos en línea (muchas veces antes).</p>` : `<p style="margin:18px 0 8px;font-size:12.5px;color:var(--tinta-2);text-align:center">¿Quieres adelantar la conversación? Escríbenos por WhatsApp:</p>
       <div class="wa-dos">
         <a class="btn-grande" style="display:block;text-align:center;text-decoration:none"
-           href="https://wa.me/${esc(CONFIG.WHATSAPP)}?text=${texto}" target="_blank" rel="noopener">Escribir por WhatsApp · ${esc(CONFIG.WHATSAPP_VISIBLE)}</a>
+           href="https://wa.me/${esc(CONFIG.WHATSAPP)}?text=${texto}" target="_blank" rel="noopener">Escribir por WhatsApp al ${esc(CONFIG.WHATSAPP_VISIBLE)}</a>
       </div>`}
       <button class="btn-suave" type="button" id="seguirComprando">Volver a la tienda</button>
     </div>`;
@@ -4469,7 +4469,7 @@ function htmlTonoCaja(v){
   const libre = stockLibre(v);
   const falta = faltanDe(v, n);
   let nota;
-  if (n > 0 && falta > 0) nota = `<span class="cj-parcial">${libre > 0 ? libre + ' ya · ' : ''}${falta} por encargo</span>`;
+  if (n > 0 && falta > 0) nota = `<span class="cj-parcial">${libre > 0 ? libre + ' ya, ' : ''}${falta} por encargo</span>`;
   else if (libre > 0) nota = `<span class="cj-ya">${libre} ${libre === 1 ? 'disponible' : 'disponibles'} ya</span>`;
   else nota = '<span class="cj-enc">Por encargo</span>';
   return `<div class="cj-tono">
@@ -4495,7 +4495,7 @@ function htmlFamiliaCaja(f, abrirSiempre){
   const disp = f.stock >= min
     ? '<span class="etiqueta e-ok">Entrega inmediata</span>'
     : f.stock > 0
-      ? `<span class="etiqueta e-pocas">${f.stock} ${f.stock === 1 ? 'disponible' : 'disponibles'} ya · el resto por encargo</span>`
+      ? `<span class="etiqueta e-pocas">${f.stock} ${f.stock === 1 ? 'disponible' : 'disponibles'} ya, el resto por encargo</span>`
       : '<span class="etiqueta e-encargo">Por encargo</span>';
   const cuenta = unidades === 0 ? ''
     : unidades >= min ? `<span class="cj-cuenta cj-lista">${unidades}</span>`
@@ -4510,7 +4510,7 @@ function htmlFamiliaCaja(f, abrirSiempre){
       <div class="mini">${tarjetaFoto(f.conFoto, 150)}</div>
       <div class="cj-info">
         <div class="lc-nombre">${esc(f.nombre)}</div>
-        <div class="cj-sub">${esc(f.marca)}${f.variantes.length > 1 ? ' · ' + f.variantes.length + ' tonos' : ''}</div>
+        <div class="cj-sub">${esc(f.marca)}${f.variantes.length > 1 ? ', ' + f.variantes.length + ' tonos' : ''}</div>
         ${bloquePrecio}
         ${disp}
       </div>
@@ -4759,7 +4759,7 @@ function htmlMist(){
       <input type="radio" name="mistTam" value="${x.piezas}" data-mist-tam="${x.piezas}" ${x.piezas === t.piezas ? 'checked' : ''}>
       <span class="txt">
         <span class="t1">${x.piezas} piezas</span>
-        <span class="t2">Valor en tienda ${colones(x.valorMin)} o más · ahorras ${colones(x.valorMin - x.precio)} o más</span>
+        <span class="t2">Valor en tienda ${colones(x.valorMin)} o más, ahorras ${colones(x.valorMin - x.precio)} o más</span>
       </span>
       <span class="pr">${colones(x.precio)}</span>
     </label>`).join('');
