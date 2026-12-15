@@ -2402,7 +2402,8 @@ function productosVisibles(){
   return PRODUCTOS.filter(p => {
     if (CATEGORIA !== 'Todo' && p.categoria !== CATEGORIA) return false;
     if (MARCA !== 'Todas' && (p.marca || '') !== MARCA) return false;
-    if (ENTREGA_YA && !estadoStock(p).hay) return false;
+    // 14/12/2026: en «Entrega inmediata» también salen, al final, los agotados que vienen en camino
+    if (ENTREGA_YA && !estadoStock(p).hay && estadoStock(p).clase !== 'e-pronto') return false;
     if (rango) {
       const precio = precioFinal(p);
       if (rango.min != null && precio < rango.min) return false;
@@ -2527,13 +2528,13 @@ function pintarGrilla(reanimar = false){
   }
 
   // Donde empieza lo que no hay en inventario (todo lo de entrega inmediata va primero)
-  const corteEncargo = ENTREGA_YA ? -1 : todos.findIndex(gr => !gr.variantes.some(v => estadoStock(v).hay));
+  const corteEncargo = todos.findIndex(gr => !gr.variantes.some(v => estadoStock(v).hay));
   g.innerHTML = grupos.map((grupo, i) => {
     const titYa = (i === 0 && grupo.variantes.some(v => estadoStock(v).hay))
       ? `<div class="sep-encargo sep-ya"><strong>Entrega inmediata</strong>Los tenemos en mano, listos para enviar.</div>`
       : '';
     const sep = titYa || (i === corteEncargo && i > 0)
-      ? (titYa || `<div class="sep-encargo"><strong>Por encargo</strong>Estos productos los traemos para usted: llegan en ${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles.</div>`)
+      ? (titYa || (ENTREGA_YA ? `<div class="sep-encargo"><strong>Disponible pronto</strong>Vienen en camino: muy pronto los tendremos en mano.</div>` : `<div class="sep-encargo"><strong>Por encargo</strong>Estos productos los traemos para usted: llegan en ${CONFIG.ENCARGO_DIAS_MIN} a ${CONFIG.ENCARGO_DIAS_MAX} días hábiles.</div>`))
       : '';
     const p = varianteActiva(grupo); // la variante (tono) que se muestra ahora mismo
     const est  = estadoStock(p);
